@@ -228,7 +228,8 @@ struct TrendsReportPage: View {
             VStack(alignment: .leading, spacing: NoopMetrics.space1) {
                 HStack(alignment: .firstTextBaseline) {
                     BrandMark(size: 22)
-                    Text("NOOP").font(StrandFont.overline).tracking(StrandFont.overlineTracking)
+                    Text(verbatim: "Kokka Health Dashboard · Powered by NOOP")    // Kokka fork lockup
+                        .font(StrandFont.overline).tracking(StrandFont.overlineTracking).textCase(.uppercase)
                         .foregroundStyle(StrandPalette.accent)
                     Spacer()
                     Text(range.longName).strandOverline()

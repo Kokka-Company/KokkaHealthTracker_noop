@@ -284,6 +284,9 @@ private struct WelcomeStep: View {
                 BrandMark(size: 120)
                     .scaleEffect(appear ? 1 : 0.92)
                     .opacity(appear ? 1 : 0)
+                // Kokka fork: the "Kokka Health Dashboard — Powered by NOOP" lockup under the mark.
+                KokkaLockup(titleSize: 30)
+                    .opacity(appear ? 1 : 0)
                 Text("all your data, none of the cloud")
                     .font(StrandFont.title2)
                     .foregroundStyle(StrandPalette.textSecondary)

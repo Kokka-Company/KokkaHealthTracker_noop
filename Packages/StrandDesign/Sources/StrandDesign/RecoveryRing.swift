@@ -96,7 +96,8 @@ public struct RecoveryRing: View {
             // open-ring + core-dot lock-up reads), then the micro "NOOP" wordmark
             // sitting just ABOVE the centre number.
             coreDot
-            if showsLabel && showsWordmark { wordmark }
+            // Kokka fork: the 6pt micro "NOOP" wordmark was removed (below the brand's 16px legibility
+            // minimum); `showsWordmark` is kept so callers compile, and is now a no-op.
             if showsHover, let pt = hoverPoint {
                 PositionedTooltip(
                     anchor: pt,
@@ -139,21 +140,6 @@ public struct RecoveryRing: View {
     }
 
     // MARK: Brand layers
-
-    /// Micro "NOOP" wordmark above the number — the recovery ring carries the
-    /// lock-up so its centre reads as the "O" in NOOP. ALL-CAPS, tertiary,
-    /// letter-spacing ≈ .34em (× the cap height per the spec). Nudged up so it
-    /// sits clear above BevelGauge's centred number.
-    private var wordmark: some View {
-        let size = diameter * 0.052
-        return Text("NOOP")
-            .font(StrandFont.rounded(size, weight: .bold))
-            .tracking(size * 0.34)                 // ≈ .34em
-            .foregroundStyle(StrandPalette.textTertiary)
-            .offset(y: -diameter * 0.205)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
-    }
 
     /// The brand "on-device core" — a small solid ACCENT dot at the exact centre (WHOOP: blue, no
     /// gold). It belongs to the glyph-only brand lock-up (logo / nav / onboarding), where it reads as
