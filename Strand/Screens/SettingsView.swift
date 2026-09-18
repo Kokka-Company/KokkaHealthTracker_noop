@@ -179,7 +179,7 @@ struct SettingsView: View {
     /// The Coach master switch, under the same `noop.` key Android writes. Default ON, so nothing changes
     /// for an install that never opens this row. Read by `RootTabView` (the tab), Today (the launcher card)
     /// and `CoachBriefScheduler` (the daily background brief).
-    @AppStorage("noop.coachEnabled") private var coachEnabled = true
+    @AppStorage("noop.coachEnabled") private var coachEnabled = false  // Kokka fork: Coach off by default
     @AppStorage("noop.bottomBarAutoHide") private var bottomBarAutoHide = false
     @AppStorage(ClockFormatPreference.defaultsKey)
     private var clockFormatRaw = ClockFormatPreference.system.rawValue
@@ -1214,6 +1214,9 @@ struct SettingsView: View {
                     // picker would appear to do nothing until the app restarted.
                     .onChangeCompat(of: clockFormatRaw) { _ in AppClock.invalidate() }
                 }
+                // Kokka fork: the AI Coach is hidden on iPhone (pinned off at launch in StrandiOSApp), so
+                // its master switch is not offered there. macOS keeps the row.
+                #if !os(iOS)
                 rowDivider
                 // The Coach master switch. Offered on BOTH platforms, not only where the bottom bar is: it
                 // does not hide chrome, it turns the AI off, and macOS reaches the same Coach from its
@@ -1233,6 +1236,7 @@ struct SettingsView: View {
                     // still be looking at AI output on their home screen after turning the AI off.
                     CoachBriefScheduler.applyMasterSwitch(on)
                 }
+                #endif
                 #if os(iOS)
                 rowDivider
                 // #1841: the same preference Android drives its own bar with, by name and meaning. Here

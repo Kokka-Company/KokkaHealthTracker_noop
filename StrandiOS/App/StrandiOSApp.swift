@@ -52,6 +52,14 @@ struct StrandiOSApp: App {
         // #1008: pin the pre-change Overnight-only default for existing installs before
         // anything reads it. Idempotent; a no-op on fresh installs and after the first launch.
         PuffinExperiment.migrateContinuousHrvOvernightDefault()
+        // Kokka fork: the AI Coach is hidden on iPhone (it needs an LLM API key this build doesn't use).
+        // Its Settings toggle is hidden too, so pin the master switch off here — flipping the @AppStorage
+        // defaults alone would leave any previously SAVED "on" in force. Runs the teardown once, then
+        // is a no-op on every later launch.
+        if UserDefaults.standard.object(forKey: "noop.coachEnabled") as? Bool != false {
+            UserDefaults.standard.set(false, forKey: "noop.coachEnabled")
+            CoachBriefScheduler.applyMasterSwitch(false)
+        }
         #if DEBUG
         // DEBUG-only promo-screenshot harness: when launched with `--demo-hour <Int>`, pin Today to that
         // hour's day-cycle scene + a per-hour stat frame. No-op (active stays nil) when the arg is absent.
