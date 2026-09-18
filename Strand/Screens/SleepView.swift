@@ -2372,9 +2372,9 @@ private struct SleepPerformanceNightScene: View {
         ZStack {
             LinearGradient(
                 colors: [
-                    Color(red: 0.04, green: 0.06, blue: 0.14),
-                    Color(red: 0.06, green: 0.09, blue: 0.18),
-                    Color(red: 0.03, green: 0.05, blue: 0.10)
+                    Color(hex: "#1E2F3A"),  // Kokka brand-darker
+                    Color(hex: "#27414F"),
+                    Color(hex: "#14222B")
                 ],
                 startPoint: .top,
                 endPoint: .bottom
@@ -2418,9 +2418,9 @@ private struct SleepPerformanceNightScene: View {
             // Lake band with faint moonlight reflection.
             LinearGradient(
                 colors: [
-                    Color(red: 0.05, green: 0.08, blue: 0.16).opacity(0.90),
-                    Color(red: 0.08, green: 0.12, blue: 0.22).opacity(0.75),
-                    Color(red: 0.03, green: 0.05, blue: 0.10)
+                    Color(hex: "#1E2F3A").opacity(0.90),
+                    Color(hex: "#27414F").opacity(0.75),
+                    Color(hex: "#14222B")
                 ],
                 startPoint: .top,
                 endPoint: .bottom

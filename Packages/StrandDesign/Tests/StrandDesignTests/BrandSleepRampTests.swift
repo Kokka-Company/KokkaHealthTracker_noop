@@ -16,7 +16,7 @@ final class BrandSleepRampTests: XCTestCase {
 
     /// `NoopVisualStyle.surface` — the card the stepped hypnogram is drawn on (ChartCard → NoopCard).
     private let lightSurface = "#FFFFFF"
-    private let darkSurface  = "#2A2C34"
+    private let darkSurface  = "#27414F"   // Kokka dark card (NoopVisualStyle.surface)
 
     private typealias Ramp = [(light: String, dark: String)]
     private var ramps: [(name: String, ramp: Ramp)] {
@@ -65,7 +65,7 @@ final class BrandSleepRampTests: XCTestCase {
     /// the dark card — a real weak spot, but a pre-existing one and not this change's business.
     func testDarkRampIsUnchangedAndStillClearsTwoToOneOnTheDarkCard() {
         XCTAssertEqual(StrandPalette.BrandSleepRamp.ouraAwake.dark, "#EAE3D3")
-        XCTAssertEqual(StrandPalette.BrandSleepRamp.ouraDeep.dark, "#206080")
+        XCTAssertEqual(StrandPalette.BrandSleepRamp.ouraDeep.dark, "#2A7AA3") // Kokka fork: lifted from #206080 for the navy card
         XCTAssertEqual(StrandPalette.BrandSleepRamp.garminAwake.dark, "#F26FE8")
         XCTAssertEqual(StrandPalette.BrandSleepRamp.garminDeep.dark, "#2472D8")
         for (name, ramp) in ramps {
