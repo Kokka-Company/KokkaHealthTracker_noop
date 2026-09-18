@@ -2051,6 +2051,9 @@ private struct PullOffsetKey: PreferenceKey {
 
 // MARK: - NOOP wordmark (centred, with a tap easter egg)
 
+/// Kokka fork: the banner now reads "Kokka & Company × NOOP" — both names as TEXT, no logos — to show
+/// the collaboration. Kokka & Company is set in the brand serif; NOOP keeps its spaced-out sans row.
+///
 /// The subtle NOOP wordmark. Built as a row of letters (not `Text(...).tracking()`, which adds a
 /// trailing gap after the last glyph and pushes the word off-centre), so it sits DEAD centre. Tap it
 /// for a little easter egg: it plays one of several random one-shot animations — wiggle, shake, flip,
@@ -2064,13 +2067,23 @@ private struct LiquidWordmark: View {
     @State private var token = 0      // drives the tap haptic
 
     var body: some View {
-        HStack(spacing: 14) {
-            ForEach(Array("NOOP".enumerated()), id: \.offset) { _, ch in
-                Text(String(ch))
-                    .font(StrandFont.rounded(16, weight: .bold))
-                    .foregroundStyle(StrandPalette.textTertiary)
+        HStack(alignment: .center, spacing: 12) {
+            Text(verbatim: "Kokka & Company")
+                .font(StrandFont.serif(18, relativeTo: .headline))
+                .foregroundStyle(StrandPalette.textSecondary)
+            Text(verbatim: "×")
+                .font(StrandFont.caption)
+                .foregroundStyle(StrandPalette.textTertiary)
+            HStack(spacing: 8) {
+                ForEach(Array("NOOP".enumerated()), id: \.offset) { _, ch in
+                    Text(String(ch))
+                        .font(StrandFont.rounded(14, weight: .bold))
+                        .foregroundStyle(StrandPalette.textSecondary)
+                }
             }
         }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
         .shadow(color: .black.opacity(0.25), radius: 6, y: 1)
         .rotationEffect(.degrees(rot))
         .scaleEffect(x: scaleX, y: scaleY)

@@ -44,11 +44,12 @@ struct ProfileAvatarView: View {
                 // A faint hairline ring so the photo edge reads cleanly on any card/canvas.
                 .overlay(Circle().strokeBorder(StrandPalette.hairline, lineWidth: 1))
         } else {
-            // Fallback: the BrandMark (Kokka fork: the white K on brand-darker) instead of a generic
-            // person glyph — the default avatar is now on-brand. BrandMark is intrinsically square and
-            // sized off a single edge length, so it fills the same `size` footprint a photo / the old
-            // symbol did, keeping the header and Settings layouts unchanged.
-            BrandMark(size: size)
+            // Kokka fork: a plain person glyph — the header banner names Kokka & Company × NOOP in text,
+            // so no logo sits in the top bar. (Upstream drew the BrandMark here.)
+            Image(systemName: "person.crop.circle.fill")
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(fallbackTint)
                 .frame(width: size, height: size)
         }
     }
