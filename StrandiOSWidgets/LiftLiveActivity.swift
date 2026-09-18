@@ -46,14 +46,14 @@ struct LiftLiveActivity: Widget {
                             .foregroundStyle(StrandPalette.textSecondary)
                         Spacer(minLength: 8)
                         clock(context.state, tint: tint)
-                            .font(.system(size: 15, weight: .semibold, design: .rounded))
+                            .font(.system(size: 15, weight: .semibold))
                     }
                 }
             } compactLeading: {
                 Image(systemName: "dumbbell.fill").foregroundStyle(tint)
             } compactTrailing: {
                 clock(context.state, tint: tint)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .font(.system(size: 13, weight: .semibold))
             } minimal: {
                 Image(systemName: "dumbbell.fill").foregroundStyle(tint)
             }
@@ -115,7 +115,7 @@ struct LiftLiveActivity: Widget {
                                  : StrandPalette.metricRose)
 
                 clock(state, tint: tint(state))
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .font(.system(size: 22, weight: .bold))
             }
         }
         .padding()
