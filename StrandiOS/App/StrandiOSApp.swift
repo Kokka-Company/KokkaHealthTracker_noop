@@ -140,8 +140,18 @@ struct StrandiOSApp: App {
         // scenePhase pass below starts the offload and wrote to Health in parallel with it, so a night
         // synced on open only reached Health at the next launch. Weak so the scene owns the bridge's
         // lifetime; the bridge no-ops unless Health was authorized.
+        // Background retry for the Kokka Dashboard export: iOS wakes the app to finish a push that was
+        // interrupted or hit a transient network failure. Registered before launch finishes and
+        // permitted in project.yml, or iOS never delivers it.
+        SelfHostedPushBackgroundScheduler.register {
+            await SelfHostedPushService.shared.runFromBackgroundTask()
+        }
         model.healthWriteBack = { [weak bridge] in
             _ = await bridge?.writeBackAfterNewData()
+            // Same "freshly offloaded + scored" signal drives the Experimental Kokka Dashboard export.
+            // trigger() only starts a detached, coalesced run (no-op unless enabled + configured), so it
+            // never delays this hook, BLE sync or the UI.
+            SelfHostedPushService.shared.trigger(.offload)
         }
     }
 
@@ -322,6 +332,7 @@ struct StrandiOSApp: App {
                 // waiting for the next foreground. activate() is idempotent + a no-op where WC isn't
                 // supported, so this is safe on every device/simulator combination.
                 .task {
+                    PendingWhoopImport.run(model: model)
                     watch.activate()
                     await watch.pushLatest(from: model)
                 }
@@ -346,6 +357,9 @@ struct StrandiOSApp: App {
                 // timer or an incidental reconnect. Floored at 90s and never clock/empty-streak-suppressed
                 // (BackfillPolicy.shouldRun's .foreground case), so this is a safe no-op on rapid re-opens.
                 model.ble.requestSync(.foreground)
+                // Experimental Kokka Dashboard export on launch/foreground. Fire-and-forget and coalesced
+                // with the post-offload trigger; unchanged days are elided, so a repeat costs one GET.
+                SelfHostedPushService.shared.trigger(.foreground)
                 // #1538: settle a re-score an earlier background attempt could not finish, rather than
                 // waiting on the 15-minute idle tick now that there is a foreground with no suspension
                 // deadline. A no-op unless one is genuinely outstanding.
