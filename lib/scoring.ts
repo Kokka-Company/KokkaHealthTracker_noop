@@ -6,7 +6,7 @@ import { formatDuration } from "./date";
  *
  * Two independent quantities, then a comparison between them:
  *
- *   capacity — what the body has to give today, from WHOOP recovery + sleep.
+ *   capacity — what the body has to give today, from recovery + sleep, as computed on the phone by NOOP.
  *   demand   — what the calendar is going to take, from meeting load + shape.
  *
  * The outlook is capacity adjusted for demand: a 70% recovery on an empty day
@@ -49,7 +49,7 @@ const clamp = (value: number, min = 0, max = 100) =>
 const HEAVY_MEETING_MINUTES = 360;
 
 /**
- * Capacity, 0–100. Recovery dominates because it is WHOOP's own composite of
+ * Capacity, 0–100. Recovery dominates because it is NOOP's composite of
  * HRV, RHR and sleep; sleep performance and raw sleep debt refine it.
  */
 export function computeCapacity(metrics: MetricInputs): number | null {
@@ -63,7 +63,7 @@ export function computeCapacity(metrics: MetricInputs): number | null {
     parts.push({ value: clamp(metrics.sleepPerformance), weight: 0.25 });
   }
 
-  // Sleep debt: actual sleep as a fraction of WHOOP's calculated need.
+  // Sleep debt: actual sleep as a fraction of the calculated need (when known).
   if (
     typeof metrics.sleepDurationMin === "number" &&
     typeof metrics.sleepNeedMin === "number" &&
@@ -319,7 +319,7 @@ export function computeOutlook(
       score: null,
       label: "No data",
       summary:
-        "Connect WHOOP and your calendar, then run a sync to see today's outlook.",
+        "Set up iPhone sync and connect your calendar to see today's outlook.",
       capacity,
       demand,
       insights,
@@ -338,7 +338,7 @@ export function computeOutlook(
         ? summary
         : hasBody
           ? `${summary} (Calendar not connected — demand is not factored in.)`
-          : `${summary} (WHOOP not connected — based on calendar load only.)`,
+          : `${summary} (No data from the iPhone app yet — based on calendar load only.)`,
     capacity,
     demand,
     insights,

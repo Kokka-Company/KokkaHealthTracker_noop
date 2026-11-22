@@ -3,7 +3,7 @@ import { getSessionUserId } from "@/lib/session";
 import { disconnect, type Provider } from "@/lib/tokens";
 import { env } from "@/lib/env";
 
-const PROVIDERS: Provider[] = ["whoop", "microsoft"];
+const PROVIDERS: Provider[] = ["microsoft"];
 
 export async function POST(request: NextRequest) {
   const userId = await getSessionUserId();

@@ -51,12 +51,14 @@ export async function GET(request: NextRequest) {
         where: { userId_provider: { userId: user.id, provider: "microsoft" } },
         data: { providerAccountId: profile.id },
       });
-      if (!user.displayName && profile.displayName) {
-        await prisma.user.update({
-          where: { id: user.id },
-          data: { displayName: profile.displayName },
-        });
-      }
+      const email = profile.mail ?? profile.userPrincipalName ?? null;
+      await prisma.user.update({
+        where: { id: user.id },
+        data: {
+          ...(!user.displayName && profile.displayName ? { displayName: profile.displayName } : {}),
+          ...(!user.email && email ? { email: email.toLowerCase() } : {}),
+        },
+      });
     } catch {
       // Profile lookup is decorative — never fail the connection over it.
     }

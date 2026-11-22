@@ -13,7 +13,9 @@
     "test": "node --import tsx --test tests/*.test.ts",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
-    "postinstall": "prisma generate && node scripts/copy-brand-assets.mjs"
+    "postinstall": "prisma generate && node scripts/copy-brand-assets.mjs",
+    "test:receiver": "rm -f prisma/receiver-test.db && DATABASE_URL=file:./receiver-test.db prisma db push --skip-generate >/dev/null && DATABASE_URL=file:./receiver-test.db node --import tsx --test tests/receiver.integration.ts",
+    "fitness:build": "tsx fitness/author.mts"
   },
   "dependencies": {
     "@kokka-company/design": "^1.0.0",

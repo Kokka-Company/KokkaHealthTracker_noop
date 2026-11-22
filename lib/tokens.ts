@@ -1,7 +1,7 @@
 import { prisma } from "./db";
 import { encrypt, decrypt } from "./crypto";
 
-export type Provider = "whoop" | "microsoft";
+export type Provider = "microsoft";
 
 export type TokenSet = {
   accessToken: string;

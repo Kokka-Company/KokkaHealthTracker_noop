@@ -172,7 +172,7 @@ async function graphFetch<T>(
 }
 
 export async function fetchMicrosoftProfile(userId: string) {
-  return graphFetch<{ id: string; displayName?: string; mail?: string }>(
+  return graphFetch<{ id: string; displayName?: string; mail?: string; userPrincipalName?: string }>(
     userId,
     "/me",
   );

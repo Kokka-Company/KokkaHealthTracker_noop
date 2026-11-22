@@ -11,9 +11,6 @@ const schema = z.object({
   ENCRYPTION_KEY: z.string().min(1),
   SESSION_SECRET: z.string().min(1),
 
-  WHOOP_CLIENT_ID: z.string().optional(),
-  WHOOP_CLIENT_SECRET: z.string().optional(),
-
   MICROSOFT_CLIENT_ID: z.string().optional(),
   MICROSOFT_CLIENT_SECRET: z.string().optional(),
   MICROSOFT_TENANT_ID: z.string().default("common"),
@@ -39,29 +36,11 @@ export function env(): Env {
   return cached;
 }
 
-/** True when the WHOOP OAuth app has been configured. */
-export function whoopConfigured(): boolean {
-  return Boolean(process.env.WHOOP_CLIENT_ID && process.env.WHOOP_CLIENT_SECRET);
-}
-
 /** True when the Microsoft/Entra app registration has been configured. */
 export function microsoftConfigured(): boolean {
   return Boolean(
     process.env.MICROSOFT_CLIENT_ID && process.env.MICROSOFT_CLIENT_SECRET,
   );
-}
-
-export function requireWhoopCredentials(): {
-  clientId: string;
-  clientSecret: string;
-} {
-  const { WHOOP_CLIENT_ID, WHOOP_CLIENT_SECRET } = env();
-  if (!WHOOP_CLIENT_ID || !WHOOP_CLIENT_SECRET) {
-    throw new Error(
-      "WHOOP is not configured. Set WHOOP_CLIENT_ID and WHOOP_CLIENT_SECRET in .env",
-    );
-  }
-  return { clientId: WHOOP_CLIENT_ID, clientSecret: WHOOP_CLIENT_SECRET };
 }
 
 export function requireMicrosoftCredentials(): {

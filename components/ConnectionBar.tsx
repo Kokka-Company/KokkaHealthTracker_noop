@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 
 type Connection = {
-  provider: "whoop" | "microsoft";
+  provider: "microsoft";
   name: string;
   connected: boolean;
   configured: boolean;
@@ -64,12 +64,15 @@ export function ConnectionBar({
   connections,
   lastSyncedAt,
   timezone,
+  canSync = false,
 }: {
   connections: Connection[];
   lastSyncedAt: Date | null;
   timezone: string;
+  /** True when another source (the iPhone app) makes a sync meaningful. */
+  canSync?: boolean;
 }) {
-  const anyConnected = connections.some((c) => c.connected);
+  const anyConnected = canSync || connections.some((c) => c.connected);
 
   return (
     <div className="space-y-4">

@@ -89,7 +89,7 @@ test("calendar without WHOOP still scores and says so", () => {
   const outlook = computeOutlook({}, summarizeDay([ev("a", 9, 10)]));
   assert.equal(typeof outlook.score, "number");
   assert.equal(outlook.hasBody, false);
-  assert.match(outlook.summary, /WHOOP not connected/);
+  assert.match(outlook.summary, /No data from the iPhone app/);
 });
 
 test("recovered body on a light day reads as Prime", () => {

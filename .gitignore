@@ -138,6 +138,7 @@ dist/
 *.db
 *.db-journal
 prisma/dev.db*
+prisma/receiver-test.db*
 
 # env
 .env

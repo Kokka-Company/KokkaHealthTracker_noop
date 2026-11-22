@@ -9,20 +9,29 @@ datasource db {
 
 /// A single person using the dashboard. This app is designed to be
 /// self-hosted, so in practice there is usually exactly one User row —
-/// created the first time somebody connects a provider.
+/// created the first time somebody connects a provider or sets up the phone.
 model User {
   id        String   @id @default(cuid())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   displayName String?
+  /// Sign-in email, taken from the connected Microsoft account. Shown in the app profile.
+  email       String?
   timezone    String  @default("UTC")
 
-  accounts       ProviderAccount[]
-  dailySnapshots DailySnapshot[]
+  /// NOOP push protocol `receiverStateId`. Stable for the life of this
+  /// database; rotate it only if previously acknowledged data was lost (for
+  /// example after restoring an old backup) so the phone re-sends a baseline.
+  noopReceiverStateId String @default(uuid())
+
+  accounts         ProviderAccount[]
+  dailySnapshots   DailySnapshot[]
+  noopPushTokens   NoopPushToken[]
+  noopDailyMetrics NoopDailyMetric[]
 }
 
-/// OAuth credentials for one provider ("whoop" | "microsoft").
+/// OAuth credentials for one provider (currently only "microsoft").
 /// accessToken and refreshToken are stored encrypted — see lib/crypto.ts.
 model ProviderAccount {
   id     String @id @default(cuid())
@@ -44,9 +53,8 @@ model ProviderAccount {
   @@index([provider])
 }
 
-/// One cached row per user per calendar day. Lets the dashboard render
-/// instantly and keeps us well inside provider rate limits — a sync
-/// refreshes the row rather than re-fetching on every page view.
+/// One cached row per user per calendar day: the calendar pull plus the
+/// derived outlook. Body metrics are read live from NoopDailyMetric.
 model DailySnapshot {
   id     String @id @default(cuid())
   userId String
@@ -54,18 +62,6 @@ model DailySnapshot {
 
   /// Calendar day this snapshot describes, as YYYY-MM-DD in the user's timezone.
   date String
-
-  // --- WHOOP ---------------------------------------------------------------
-  recoveryScore     Int?
-  restingHeartRate  Int?
-  hrvMilli          Float?
-  sleepPerformance  Int?
-  sleepDurationMin  Int?
-  sleepNeedMin      Int?
-  respiratoryRate   Float?
-  dayStrain         Float?
-  averageHeartRate  Int?
-  caloriesKj        Float?
 
   // --- Calendar ------------------------------------------------------------
   /// Full event list for the day, serialized as JSON (SQLite has no JSON type).
@@ -85,4 +81,104 @@ model DailySnapshot {
 
   @@unique([userId, date])
   @@index([userId, date])
+}
+
+// ---------------------------------------------------------------------------
+// NOOP self-hosted push receiver (docs/PUSH_PROTOCOL.md, protocol 1.0).
+// The phone is the source of truth; these tables are a one-way copy of it.
+// ---------------------------------------------------------------------------
+
+/// Bearer token the phone pushes with. Only its SHA-256 is stored; the
+/// plaintext is shown once, when it is generated.
+model NoopPushToken {
+  id     String @id @default(cuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  tokenSha256 String    @unique
+  createdAt   DateTime  @default(now())
+  lastUsedAt  DateTime?
+
+  @@index([userId])
+}
+
+/// One `dailyMetric` row as computed on the phone, keyed by the protocol's
+/// (sourceId, deviceId, day) scope plus the owning user.
+model NoopDailyMetric {
+  userId   String
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceId String
+  deviceId String
+  day      String
+
+  totalSleepMin Float?
+  efficiency    Float?
+  deepMin       Float?
+  remMin        Float?
+  lightMin      Float?
+  disturbances  Int?
+  restingHr     Int?
+  avgHrv        Float?
+  recovery      Float?
+  strain        Float?
+  exerciseCount Int?
+  spo2Pct       Float?
+  skinTempDevC  Float?
+  respRateBpm   Float?
+  steps         Int?
+  activeKcalEst Float?
+  spo2Red       Float?
+  spo2Ir        Float?
+
+  receivedAt DateTime @default(now())
+
+  @@id([userId, sourceId, deviceId, day])
+  @@index([userId, day])
+}
+
+/// Idempotency record for every accepted batch: the same batchId with the
+/// same decoded bytes returns the stored acknowledgement; different bytes 409.
+model NoopBatch {
+  userId       String
+  sourceId     String
+  deviceId     String
+  batchId      String
+  entitySha256 String
+  ackJson      String
+  createdAt    DateTime @default(now())
+
+  @@id([userId, sourceId, deviceId, batchId])
+}
+
+/// One replace_window generation. status: "staging" | "applied" | "superseded".
+model NoopReplacement {
+  userId         String
+  sourceId       String
+  deviceId       String
+  stream         String
+  replacementId  String
+  selector       String
+  startInclusive String
+  endExclusive   String
+  parts          Int
+  status         String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@id([userId, sourceId, deviceId, stream, replacementId])
+  @@index([userId, sourceId, deviceId, stream, status])
+}
+
+/// A durably staged part of a replacement generation that is not complete yet.
+model NoopReplacementPart {
+  userId        String
+  sourceId      String
+  deviceId      String
+  stream        String
+  replacementId String
+  part          Int
+  batchId       String
+  recordsJson   String
+
+  @@id([userId, sourceId, deviceId, stream, replacementId, part])
 }
