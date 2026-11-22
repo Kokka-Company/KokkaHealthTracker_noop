@@ -75,6 +75,7 @@ struct KokkaBoardView: View {
         HStack(spacing: NoopMetrics.space2) {
             KokkaConnectionPill { router.openDevices() }
             Spacer(minLength: NoopMetrics.space2)
+            KokkaSyncButton()
             Button { showEditor = true } label: {
                 Image(systemName: "pencil")
                     .font(StrandFont.subhead.weight(.semibold))
@@ -883,6 +884,52 @@ private struct KokkaBoardData {
 }
 
 // MARK: - LiveState leaves
+
+/// The top-bar sync button. One tap pulls the strap's history (when a strap is connected and bonded),
+/// pushes the latest days to the Kokka dashboard (when that export is set up), and reloads the board.
+/// Both kicks are the existing gated entry points, so a tap while disconnected or mid-sync is safe.
+/// Owns the `LiveState` / push-service observation so their ticks re-render only this button.
+private struct KokkaSyncButton: View {
+    @EnvironmentObject private var live: LiveState
+    @EnvironmentObject private var ble: BLEManager
+    @EnvironmentObject private var repo: Repository
+    @ObservedObject private var push = SelfHostedPushService.shared
+    @State private var refreshing = false
+
+    private var busy: Bool { refreshing || push.isRunning || (live.connected && live.backfilling) }
+
+    var body: some View {
+        Button {
+            StrandHaptic.selection.play()
+            refreshing = true
+            Task {
+                ble.syncNow()
+                SelfHostedPushService.shared.trigger(.manual)
+                await repo.refresh()
+                try? await Task.sleep(nanoseconds: 600_000_000)
+                refreshing = false
+            }
+        } label: {
+            Group {
+                if busy {
+                    ProgressView().controlSize(.small).tint(StrandPalette.accent)
+                } else {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(StrandFont.subhead.weight(.semibold))
+                        .foregroundStyle(StrandPalette.textSecondary)
+                }
+            }
+            .frame(width: NoopMetrics.compactControlSize, height: NoopMetrics.compactControlSize)
+            .background(Circle().fill(StrandPalette.surfaceInset))
+            .contentShape(Circle())
+        }
+        .buttonStyle(.plain)
+        .disabled(busy)
+        .accessibilityLabel(busy ? String(localized: "Syncing") : String(localized: "Sync now"))
+        .accessibilityHint("Pulls the strap's history and sends the latest days to your dashboard")
+    }
+}
+
 
 /// The health-alert card. Observes `AppModel` in isolation (it republishes with the live stream), so
 /// only this card re-renders. An active alert reuses `HealthAlertBanner` verbatim; otherwise a compact
