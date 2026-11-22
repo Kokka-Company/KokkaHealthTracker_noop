@@ -51,12 +51,12 @@ struct RootTabView: View {
     /// root view alive, so an at-root re-tap keeps scroll position and never re-runs `.task`
     /// (#198; the #197 resetID/`.id()` rebuild reset both). Requires the tab roots' first-hop
     /// links to push `TabRoute`/`MoreDestination` VALUES — closure-destination links bypass the path.
-    @State private var tabPaths: [NavigationPath] = Array(repeating: NavigationPath(), count: 5)
+    @State private var tabPaths: [NavigationPath] = Array(repeating: NavigationPath(), count: 6)
     /// One scroll-to-top token per tab. Bumped when the user re-taps the active tab while it's ALREADY
     /// at its root — the other half of the iOS convention #197/#198 left unserved (an at-root re-tap was
     /// a no-op). Threaded into each tab's root via `\.scrollToTopSignal`; ScreenScaffold / LiquidTodayView
     /// scroll to their top anchor when their tab's token changes.
-    @State private var scrollTop: [Int] = Array(repeating: 0, count: 5)
+    @State private var scrollTop: [Int] = Array(repeating: 0, count: 6)
     /// Which More-tab groups are expanded (S2). Insights + Body stay open at rest; Data + App collapse to
     /// just their header until tapped. Persisted (#860 item 2): the user's open/closed choice must SURVIVE
     /// leaving and re-entering the More tab (and relaunch), not reset to the seed every visit. Backed by an
@@ -69,9 +69,25 @@ struct RootTabView: View {
     /// Today if they prefer it (keyed identically to the SettingsView toggle). Default ON.
     @AppStorage("noop.liquidTodayEnabled") private var liquidTodayEnabled = true
 
-    /// The Today tab root, honouring the liquid/classic preference.
+    /// Kokka fork: the minimal editable board is the default Today root. Off falls back to the
+    /// liquid/classic preference below (keyed identically to the SettingsView toggle). Default ON.
+    @AppStorage(KokkaBoardLayout.enabledKey) private var boardEnabled = true
+
+    /// The Today tab root: the Kokka board, else the liquid/classic preference.
     @ViewBuilder private var todayTabRoot: some View {
-        if liquidTodayEnabled { LiquidTodayView() } else { TodayView() }
+        if boardEnabled {
+            KokkaBoardView(onOpenFitness: openFitnessTab)
+        } else if liquidTodayEnabled {
+            LiquidTodayView()
+        } else {
+            TodayView()
+        }
+    }
+
+    /// Switches to the Fitness tab when it is in the bar (the board's workout-plan card).
+    private func openFitnessTab() {
+        guard fitnessTabShown else { return }
+        withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = 5 }
     }
 
     /// Native tab selection binding. SwiftUI sends taps on the already-selected item through the
@@ -114,11 +130,26 @@ struct RootTabView: View {
                 guard selectedTab != 0 else { return }
                 let dx = v.translation.width, dy = v.translation.height
                 guard abs(dx) > 60, abs(dx) > abs(dy) * 1.6 else { return }
-                let next = min(4, max(0, selectedTab + (dx < 0 ? 1 : -1)))
+                // Step through the tabs in BAR order, not tag order: Fitness is tag 5 but sits before
+                // More (tag 4), so tag arithmetic would skip it.
+                let order = visibleTabOrder
+                guard let at = order.firstIndex(of: selectedTab) else { return }
+                let next = order[min(order.count - 1, max(0, at + (dx < 0 ? 1 : -1)))]
                 if next != selectedTab {
                     withAnimation(.timingCurve(0.22, 1, 0.36, 1, duration: 0.24)) { selectedTab = next }
                 }
             }
+    }
+
+    /// Kokka fork: the Fitness tab (the exercise library) takes the bar slot Coach would otherwise
+    /// use, so the bar never exceeds iOS's five visible tabs. Coach is pinned off on iPhone in this fork
+    /// (StrandiOSApp.init), so in practice Fitness always shows; if Coach is ever switched back on,
+    /// Fitness steps aside rather than pushing More into an overflow menu.
+    private var fitnessTabShown: Bool { !coachEnabled }
+
+    /// Tab tags in the order the bar shows them (tags are stable identities, not positions).
+    private var visibleTabOrder: [Int] {
+        [0, 1, 2] + (coachEnabled ? [3] : []) + (fitnessTabShown ? [5] : []) + [4]
     }
 
     var body: some View {
@@ -138,6 +169,12 @@ struct RootTabView: View {
             if coachEnabled {
                 tab(CoachView(), "Coach", "sparkles", path: $tabPaths[3], scrollSignal: scrollTop[3]).tag(3)
             }
+            // Kokka fork: Fitness takes a NEW literal tag (5) rather than renumbering, for the same
+            // reason as Coach above; it sits before More in the bar.
+            if fitnessTabShown {
+                tab(FitnessView(), "Fitness", "figure.strengthtraining.traditional",
+                    path: $tabPaths[5], scrollSignal: scrollTop[5]).tag(5)
+            }
             moreTab(path: $tabPaths[4], scrollSignal: scrollTop[4]).tag(4)
         }
         .tint(StrandPalette.accent)
@@ -146,6 +183,8 @@ struct RootTabView: View {
         // only in that case, so a flip made from anywhere else does not move them.
         .onChangeCompat(of: coachEnabled) { enabled in
             if !enabled && selectedTab == 3 { selectedTab = 0 }
+            // Coach coming back on removes Fitness (see `fitnessTabShown`); same rule.
+            if enabled && selectedTab == 5 { selectedTab = 0 }
         }
         // #1841: the same "Hide bar when scrolling" preference Android drives its own bar with. Here the
         // system owns the behaviour — iOS 26's tab bar MINIMISES to a pill on scroll down rather than
@@ -499,6 +538,9 @@ struct RootTabView: View {
                     // #155: HealthKit-free Apple Health path for sideloaded installs (Siri Shortcut
                     // reads the opt-in Documents/noop_sync.txt drop file).
                     MoreRow("Shortcuts Export", "square.and.arrow.up.fill", .shortcutsExport)
+                    // Experimental, default-off one-way export of daily metrics to the user's own
+                    // Kokka Health dashboard (self-hosted push protocol, docs/PUSH_PROTOCOL.md).
+                    MoreRow("Kokka Dashboard sync", "arrow.up.forward.app.fill", .kokkaDashboardSync)
                     // The plain 4.0 vs 5.0/MG capability grid — what NOOP reads live off each strap.
                     MoreRow("NOOP Limitations", "list.bullet.rectangle", .noopLimitations)
                 }
@@ -606,7 +648,8 @@ struct RootTabView: View {
 private enum MoreDestination: Hashable {
     case insightsHub, intelligence, coach, insights, explore, compare
     case live, workouts, liftLog, health, labBook, stress, breathe, intervals, rhythm
-    case fusedRecord, appleHealth, miBand, dataSources, backupSync, shortcutsExport, noopLimitations
+    case fusedRecord, appleHealth, miBand, dataSources, backupSync, shortcutsExport, kokkaDashboardSync
+    case noopLimitations
     case alarms, automations, testCentre, siriShortcuts, powerSaving, settings
 
     @ViewBuilder var destination: some View {
@@ -633,6 +676,7 @@ private enum MoreDestination: Hashable {
         case .noopLimitations: NoopLimitationsView()
         case .backupSync:      BackupSyncView()
         case .shortcutsExport: ShortcutExportSettingsView()
+        case .kokkaDashboardSync: KokkaDashboardSyncView()
         case .alarms:          SmartAlarmView()
         case .automations:     AutomationsView()
         case .testCentre:      TestCentreView()

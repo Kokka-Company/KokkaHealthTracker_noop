@@ -20,22 +20,30 @@ export function MetricCard({
   unit,
   detail,
   tone = "neutral",
+  size = "md",
 }: {
   label: string;
   value: string | number | null | undefined;
   unit?: string;
   detail?: string;
   tone?: MetricTone;
+  /** "lg" is the hero row: Battery, Sleep, Effort. */
+  size?: "md" | "lg";
 }) {
   const empty = value === null || value === undefined || value === "";
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 transition-colors hover:border-brand-mid/40">
+    <div
+      className={cn(
+        "rounded-xl border border-gray-200 bg-white transition-colors hover:border-brand-mid/40",
+        size === "lg" ? "p-5 sm:p-6" : "p-4",
+      )}
+    >
       <p className="eyebrow">{label}</p>
       <p className="mt-2.5 flex items-baseline gap-1">
         <span
           className={cn(
-            "text-2xl font-semibold tabular-nums",
+            size === "lg" ? "text-4xl font-semibold tabular-nums" : "text-2xl font-semibold tabular-nums",
             empty ? "text-gray-400" : TONE_CLASSES[tone],
           )}
         >

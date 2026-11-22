@@ -1,9 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { getCurrentUser } from "@/lib/session";
 import { prisma } from "@/lib/db";
-import { whoopConfigured, microsoftConfigured } from "@/lib/env";
-import { computeOutlook, type MetricInputs } from "@/lib/scoring";
+import { microsoftConfigured } from "@/lib/env";
+import { EMPTY_BODY_METRICS, getBodyMetrics, lastPushAt } from "@/lib/noop/metrics";
+import { computeOutlook } from "@/lib/scoring";
 import { todayInZone, formatDayLabel, formatDuration } from "@/lib/date";
 import type { CalendarDay } from "@/lib/calendar/types";
 
@@ -12,6 +14,8 @@ import { MetricCard, type MetricTone } from "@/components/MetricCard";
 import { InsightList } from "@/components/InsightList";
 import { CalendarTimeline } from "@/components/CalendarTimeline";
 import { ConnectionBar } from "@/components/ConnectionBar";
+import { PhoneSyncCard } from "@/components/PhoneSyncCard";
+import { SiteNav } from "@/components/SiteNav";
 
 // Always render fresh — the dashboard reflects mutable per-request state.
 export const dynamic = "force-dynamic";
@@ -71,16 +75,16 @@ export default async function DashboardPage({
 
   const connectedProviders = new Set(user?.accounts.map((a) => a.provider) ?? []);
 
-  const metrics: MetricInputs = {
-    recoveryScore: snapshot?.recoveryScore ?? null,
-    restingHeartRate: snapshot?.restingHeartRate ?? null,
-    hrvMilli: snapshot?.hrvMilli ?? null,
-    sleepPerformance: snapshot?.sleepPerformance ?? null,
-    sleepDurationMin: snapshot?.sleepDurationMin ?? null,
-    sleepNeedMin: snapshot?.sleepNeedMin ?? null,
-    respiratoryRate: snapshot?.respiratoryRate ?? null,
-    dayStrain: snapshot?.dayStrain ?? null,
-  };
+  // Body metrics come straight from the phone's latest push for today.
+  const metrics = user ? await getBodyMetrics(user.id, today) : EMPTY_BODY_METRICS;
+  const phoneLastPush = user ? await lastPushAt(user.id) : null;
+  const phoneLinked = Boolean(
+    user && (await prisma.noopPushToken.count({ where: { userId: user.id } })) > 0,
+  );
+
+  // "Fresh" = the phone has pushed within the last six hours.
+  const phoneFresh =
+    phoneLastPush != null && Date.now() - phoneLastPush.getTime() < 6 * 60 * 60 * 1000;
 
   let calendarDay: CalendarDay | null = null;
   if (snapshot?.calendarEventsJson) {
@@ -92,10 +96,6 @@ export default async function DashboardPage({
   }
 
   const outlook = computeOutlook(metrics, calendarDay);
-  const sleepDeficit =
-    metrics.sleepDurationMin != null && metrics.sleepNeedMin != null
-      ? metrics.sleepNeedMin - metrics.sleepDurationMin
-      : null;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -108,24 +108,35 @@ export default async function DashboardPage({
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <div className="flex items-center justify-between gap-4 py-5">
             <Image
-              src="/brand/lockup-horizontal-white.svg"
+              src="/brand/lockup-horizontal-blue.svg"
               alt="Kokka &amp; Company"
               width={200}
               height={31}
               priority
               className="h-[26px] w-auto sm:h-[30px]"
             />
-            <div className="text-right">
-              {user?.displayName && (
-                <p className="text-sm font-medium text-white">
-                  {user.displayName}
+            <SiteNav active="dashboard" />
+            <div className="hidden items-center gap-4 sm:flex">
+              <a
+                href="#connections"
+                className="flex items-center gap-2 rounded-full border border-brand-light/25 px-3 py-1.5 text-xs font-medium text-brand-light hover:bg-brand-light/10"
+              >
+                <span
+                  aria-hidden
+                  className={phoneFresh ? "h-2 w-2 rounded-full bg-success" : "h-2 w-2 rounded-full bg-brand-light/40"}
+                />
+                {phoneFresh ? "Phone synced" : phoneLinked ? "Phone not synced today" : "Phone not linked"}
+              </a>
+              <div className="text-right">
+                <p className="text-sm font-medium text-brand-light">
+                  {user?.email ?? user?.displayName ?? "Not signed in"}
                 </p>
-              )}
-              <p className="text-xs text-white/60">{timezone}</p>
+                <p className="text-xs text-brand-light/70">{timezone}</p>
+              </div>
             </div>
           </div>
 
-          <div className="border-t border-white/10 py-10 sm:py-14">
+          <div className="border-t border-brand-light/15 py-10 sm:py-14">
             <OutlookHeader
               outlook={outlook}
               dayLabel={formatDayLabel(today, timezone)}
@@ -146,43 +157,62 @@ export default async function DashboardPage({
 
           <section>
             <SectionHeading eyebrow="Today" title="Body" />
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <div className="grid gap-3 sm:grid-cols-3">
               <MetricCard
-                label="Recovery"
+                size="lg"
+                label="Battery"
                 value={metrics.recoveryScore}
                 unit="%"
                 tone={recoveryTone(metrics.recoveryScore ?? null)}
-                detail="WHOOP's composite of HRV, RHR and sleep."
+                detail="How charged you are, from overnight HRV, resting HR and sleep."
               />
               <MetricCard
+                size="lg"
                 label="Sleep"
                 value={
                   metrics.sleepDurationMin != null
                     ? formatDuration(metrics.sleepDurationMin)
                     : null
                 }
-                tone={
-                  sleepDeficit == null
-                    ? "neutral"
-                    : sleepDeficit > 45
-                      ? "bad"
-                      : sleepDeficit > 0
-                        ? "warn"
-                        : "good"
-                }
                 detail={
-                  metrics.sleepNeedMin != null
-                    ? `Need ${formatDuration(metrics.sleepNeedMin)}`
-                    : undefined
+                  metrics.sleepEfficiency != null
+                    ? `${metrics.sleepEfficiency}% efficient`
+                    : "Time asleep last night."
                 }
               />
               <MetricCard
+                size="lg"
+                label="Effort"
+                value={metrics.dayStrain != null ? metrics.dayStrain.toFixed(1) : null}
+                detail="Cardiovascular load so far today, 0–21."
+              />
+            </div>
+
+            <Link
+              href="/fitness"
+              className="mt-3 flex items-center justify-between gap-4 rounded-xl border border-gray-200 bg-white p-4 transition-colors hover:border-brand-mid/40"
+            >
+              <div>
+                <p className="eyebrow">Workout plan</p>
+                <p className="mt-1.5 text-sm text-gray-700">
+                  The daily planner is coming. Browse the exercise library for now.
+                </p>
+              </div>
+              <span aria-hidden className="text-brand-mid">→</span>
+            </Link>
+
+            <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
+              <MetricCard
                 label="HRV"
-                value={
-                  metrics.hrvMilli != null ? Math.round(metrics.hrvMilli) : null
-                }
+                value={metrics.hrvMilli != null ? Math.round(metrics.hrvMilli) : null}
                 unit="ms"
-                detail="Heart rate variability overnight."
+                detail="Overnight heart rate variability."
+              />
+              <MetricCard
+                label="Blood oxygen"
+                value={metrics.spo2Pct != null ? Math.round(metrics.spo2Pct) : null}
+                unit="%"
+                detail="Overnight average."
               />
               <MetricCard
                 label="Resting HR"
@@ -191,36 +221,15 @@ export default async function DashboardPage({
                 detail="Lower generally means better recovered."
               />
               <MetricCard
-                label="Day strain"
-                value={
-                  metrics.dayStrain != null ? metrics.dayStrain.toFixed(1) : null
-                }
-                detail="Cardiovascular load so far, 0–21."
+                label="Steps"
+                value={metrics.steps != null ? metrics.steps.toLocaleString("en-US") : null}
+                detail="So far today."
               />
               <MetricCard
-                label="Sleep performance"
-                value={metrics.sleepPerformance}
-                unit="%"
-                detail="Sleep achieved against sleep needed."
-              />
-              <MetricCard
-                label="Respiratory rate"
-                value={
-                  metrics.respiratoryRate != null
-                    ? metrics.respiratoryRate.toFixed(1)
-                    : null
-                }
-                unit="rpm"
-                detail="A rise can precede illness."
-              />
-              <MetricCard
-                label="Meetings"
-                value={calendarDay ? calendarDay.meetingCount : null}
-                detail={
-                  calendarDay
-                    ? `${formatDuration(calendarDay.meetingMinutes)} booked`
-                    : undefined
-                }
+                label="Calories"
+                value={metrics.activeKcal != null ? metrics.activeKcal.toLocaleString("en-US") : null}
+                unit="kcal"
+                detail="Active calories, estimated."
               />
             </div>
           </section>
@@ -237,18 +246,16 @@ export default async function DashboardPage({
             </section>
           </div>
 
-          <section className="border-t border-gray-200 pt-8">
+          <section id="connections" className="border-t border-gray-200 pt-8">
             <SectionHeading eyebrow="Sources" title="Connections" />
+            <div className="mb-3">
+              <PhoneSyncCard linked={phoneLinked} lastPushAt={phoneLastPush} timezone={timezone} />
+            </div>
             <ConnectionBar
               timezone={timezone}
               lastSyncedAt={snapshot?.syncedAt ?? null}
+              canSync={phoneLinked}
               connections={[
-                {
-                  provider: "whoop",
-                  name: "WHOOP",
-                  connected: connectedProviders.has("whoop"),
-                  configured: whoopConfigured(),
-                },
                 {
                   provider: "microsoft",
                   name: "Microsoft 365 Calendar",
@@ -266,19 +273,19 @@ export default async function DashboardPage({
         <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
           <div className="flex items-center gap-3">
             <Image
-              src="/brand/k-mark-white.svg"
+              src="/brand/k-mark-blue.svg"
               alt=""
               width={24}
               height={24}
               className="h-6 w-auto opacity-80"
             />
-            <p className="text-xs text-white/60">
+            <p className="text-xs text-brand-light/70">
               Kokka &amp; Company — self-hosted. Your data stays on your machine.
             </p>
           </div>
-          <p className="text-xs text-white/40">
-            Capacity and demand are computed locally from WHOOP and Microsoft
-            Graph.
+          <p className="text-xs text-brand-light/70">
+            Body data is pushed from the Kokka Health iPhone app; demand comes
+            from Microsoft Graph.
           </p>
         </div>
       </footer>

@@ -1933,6 +1933,8 @@ struct SettingsView: View {
     /// Opt-in liquid Today redesign (default ON in this build). Off falls back to the
     /// classic dashboard immediately, no rebuild. Same data either way.
     @AppStorage("noop.liquidTodayEnabled") private var liquidTodayEnabled = true
+    /// Kokka fork: the board master switch RootTabView reads (default ON; iOS only).
+    @AppStorage(KokkaBoardLayout.enabledKey) private var kokkaBoardEnabled = true
     private var liquidTodayCard: some View {
         SettingsSection(
             icon: "drop.fill",
@@ -1940,6 +1942,19 @@ struct SettingsView: View {
             blurb: "A redesigned Today screen in the new liquid language: the scores as living liquid, a time-of-day sky, and a calmer layout. Same numbers, new look."
         ) {
             VStack(alignment: .leading, spacing: NoopMetrics.rowSpacing) {
+                #if os(iOS)
+                Toggle(isOn: $kokkaBoardEnabled) {
+                    Text("Kokka board")
+                        .font(StrandFont.subhead)
+                        .foregroundStyle(StrandPalette.textPrimary)
+                }
+                .toggleStyle(.switch)
+                .tint(StrandPalette.accent)
+                Text("The minimal, editable Today board. Turn it off to use the Today screen below instead.")
+                    .font(StrandFont.caption)
+                    .foregroundStyle(StrandPalette.textTertiary)
+                    .fixedSize(horizontal: false, vertical: true)
+                #endif
                 Toggle(isOn: $liquidTodayEnabled) {
                     Text("Liquid Today (prototype)")
                         .font(StrandFont.subhead)

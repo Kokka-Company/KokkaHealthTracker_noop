@@ -20,9 +20,12 @@ public struct GlowRing: View {
     public var color: Color
     public var diameter: CGFloat
     public var lineWidth: CGFloat
+    /// The centre number's colour. Nil keeps the theme's primary text colour (every existing caller).
+    public var numberColor: Color?
 
     public init(fraction: Double, value: Double, format: @escaping (Double) -> String,
-                color: Color, diameter: CGFloat, lineWidth: CGFloat) {
+                color: Color, diameter: CGFloat, lineWidth: CGFloat, numberColor: Color? = nil) {
+        self.numberColor = numberColor
         self.fraction = fraction
         self.value = value
         self.format = format
@@ -60,7 +63,7 @@ public struct GlowRing: View {
             // Centred rolling number.
             Text(format(shown))
                 .font(Self.centerFont(diameter: diameter))
-                .foregroundStyle(StrandPalette.textPrimary)
+                .foregroundStyle(numberColor ?? StrandPalette.textPrimary)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
