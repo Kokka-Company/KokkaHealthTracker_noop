@@ -19,7 +19,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Kokka Health Tracker",
   description:
-    "An open-source dashboard that combines WHOOP recovery with your calendar into a daily health outlook.",
+    "An open-source dashboard that combines recovery data from the Kokka Health iPhone app with your calendar into a daily health outlook.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // brand-darker — the anchor colour, and the ground of the header band.
-  themeColor: "#1E2F3A",
+  // Midnight blue — the dark ground of the header band (see globals.css).
+  themeColor: "#191970",
   width: "device-width",
   initialScale: 1,
 };

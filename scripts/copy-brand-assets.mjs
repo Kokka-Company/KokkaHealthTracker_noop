@@ -24,6 +24,8 @@ const ASSETS = [
   ["logos/svg/lockup-horizontal-white.svg", "brand/lockup-horizontal-white.svg"],
   ["logos/svg/lockup-horizontal-darker.svg", "brand/lockup-horizontal-darker.svg"],
   ["logos/svg/k-mark-white.svg", "brand/k-mark-white.svg"],
+  ["logos/svg/k-mark-blue.svg", "brand/k-mark-blue.svg"],
+  ["logos/svg/lockup-horizontal-blue.svg", "brand/lockup-horizontal-blue.svg"],
   ["logos/svg/k-mark-darker.svg", "brand/k-mark-darker.svg"],
 
   ["logos/favicon/favicon.ico", "favicon.ico"],

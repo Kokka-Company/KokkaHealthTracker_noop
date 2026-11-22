@@ -16,7 +16,7 @@ final class BrandSleepRampTests: XCTestCase {
 
     /// `NoopVisualStyle.surface` — the card the stepped hypnogram is drawn on (ChartCard → NoopCard).
     private let lightSurface = "#FFFFFF"
-    private let darkSurface  = "#27414F"   // Kokka dark card (NoopVisualStyle.surface)
+    private let darkSurface  = "#2D2D83"   // Kokka midnight dark card (NoopVisualStyle.surface)
 
     private typealias Ramp = [(light: String, dark: String)]
     private var ramps: [(name: String, ramp: Ramp)] {

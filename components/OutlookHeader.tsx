@@ -2,10 +2,9 @@ import { cn } from "@/lib/cn";
 import type { Outlook } from "@/lib/scoring";
 
 /*
- * This band is the brand's dark section — brand-darker ground, white headline,
- * brand-light for the figure that matters. brand-light on brand-darker is 7.86
- * (AA) and is the correct way to use that colour; it would be invisible on the
- * white sections below.
+ * This band is the brand's dark section — midnight-blue ground with brand-light
+ * text (8.46 on #191970; muted copy is brand-light/70 at 4.81). brand-light
+ * would be invisible on the white sections below, so it stays on dark only.
  *
  * The score dial keeps WHOOP's red/yellow/green language, since that is the
  * vocabulary the underlying data is reported in.
@@ -25,7 +24,7 @@ function Dial({ score }: { score: number }) {
     <div
       className="relative h-36 w-36 shrink-0 rounded-full"
       style={{
-        background: `conic-gradient(${band.arc} ${sweep}, rgb(255 255 255 / 0.2) ${sweep})`,
+        background: `conic-gradient(${band.arc} ${sweep}, rgb(129 204 251 / 0.2) ${sweep})`,
       }}
       role="img"
       aria-label={`Daily outlook score ${score} out of 100`}
@@ -54,7 +53,7 @@ function Bar({
   // Capacity is good when high; demand is good when low.
   const color =
     value === null
-      ? "rgb(255 255 255 / 0.2)"
+      ? "rgb(129 204 251 / 0.2)"
       : tone === "capacity"
         ? value >= 65
           ? "var(--color-success)"
@@ -70,18 +69,18 @@ function Bar({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-sm font-medium text-white/70">{label}</span>
-        <span className="text-sm tabular-nums text-white">
+        <span className="text-sm font-medium text-brand-light/70">{label}</span>
+        <span className="text-sm tabular-nums text-brand-light">
           {value === null ? "—" : value}
         </span>
       </div>
-      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/20">
+      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-brand-light/20">
         <div
           className="h-full rounded-full transition-[width] duration-500"
           style={{ width: `${value ?? 0}%`, backgroundColor: color }}
         />
       </div>
-      <p className="mt-1.5 text-xs leading-snug text-white/60">{hint}</p>
+      <p className="mt-1.5 text-xs leading-snug text-brand-light/70">{hint}</p>
     </div>
   );
 }
@@ -98,17 +97,17 @@ export function OutlookHeader({
       {outlook.score !== null ? (
         <Dial score={outlook.score} />
       ) : (
-        <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-full border border-dashed border-white/30 text-sm text-white/60">
+        <div className="flex h-36 w-36 shrink-0 items-center justify-center rounded-full border border-dashed border-brand-light/30 text-sm text-brand-light/70">
           No data
         </div>
       )}
 
       <div className="min-w-0 flex-1">
         <p className="eyebrow eyebrow-on-dark">{dayLabel}</p>
-        <h1 className="mt-2 text-4xl text-white font-display sm:text-5xl">
+        <h1 className="mt-2 text-4xl text-brand-light font-display sm:text-5xl">
           {outlook.label}
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/70">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-light/70">
           {outlook.summary}
         </p>
 

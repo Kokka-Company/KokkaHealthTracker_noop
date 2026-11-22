@@ -19,7 +19,13 @@
  *   - brand-mid is not a body-text colour (3.60). Body copy is gray-700.
  */
 @theme {
-  --color-brand-darker: var(--kokka-brand-darker);
+  /*
+   * Deliberate brand deviation (owner's decision, Nov 2026): the dark ground
+   * is classic midnight blue instead of the package's #1E2F3A, and text on it
+   * is brand-light. Contrast on #191970: brand-light 8.46, brand-light/70
+   * 4.81, white 14.85, brand-mid 4.12. On white, #191970 is 14.85.
+   */
+  --color-brand-darker: #191970;
   --color-brand-dark: var(--kokka-brand-dark);
   --color-brand-mid: var(--kokka-brand-mid);
   --color-brand-light: var(--kokka-brand-light);
@@ -63,7 +69,9 @@
 
 /*
  * No dark mode. Per BRAND.md the brand alternates full-bleed brand-darker
- * sections against light ones down the page; there is no theme toggle.
+ * (here: midnight blue) sections against light ones down the page; there is
+ * no theme toggle. Text on the dark sections is brand-light, muted text
+ * brand-light/70 — never below /70, which is where it drops under 4.5.
  */
 html {
   color-scheme: light;

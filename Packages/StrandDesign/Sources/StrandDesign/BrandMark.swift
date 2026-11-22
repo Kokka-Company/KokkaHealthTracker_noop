@@ -7,8 +7,8 @@ import SwiftUI
 // verbatim below and parsed once, so the mark stays exact and crisp at any size and needs no asset
 // catalog (which SwiftPM's command-line build would not compile).
 //
-// Treatment: white K on a brand-darker disc — the brand's documented pairing for a dark ground (§4), and
-// self-contained so it works as an avatar on any canvas. Clear space follows §4 (the K is ~60% of the
+// Treatment: light-blue (#81CCFB) K on a midnight-blue (#191970) disc — the fork's dark ground with the brand's
+// blue colourway on dark (§4, 8.46:1), and self-contained so it works as an avatar on any canvas. Clear space follows §4 (the K is ~60% of the
 // edge), but the K never drops below the brand's 16pt minimum, so small marks (22pt) keep their serifs.
 
 public struct BrandMark: View {
@@ -25,10 +25,10 @@ public struct BrandMark: View {
 
     public var body: some View {
         ZStack {
-            Circle().fill(Color(hex: "#1E2F3A"))                        // brand-darker
+            Circle().fill(Color(hex: "#191970"))                        // midnight blue (Kokka fork ground)
                 .overlay(Circle().strokeBorder(StrandPalette.hairline, lineWidth: rimWidth))
             KokkaKMark()
-                .fill(Color.white, style: FillStyle(eoFill: true))
+                .fill(Color(hex: "#81CCFB"), style: FillStyle(eoFill: true))
                 .frame(width: kHeight * KokkaKMark.aspect, height: kHeight)
         }
         .frame(width: size, height: size)

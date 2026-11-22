@@ -8,21 +8,24 @@ import SwiftUI
 
 public enum NoopVisualStyle {
     // Kokka & Company roles (design/BRAND.md §1). Light = the Kokka light ground (white page, Tailwind
-    // grey neutrals, brand-dark headings, brand-mid actions); dark = the brand-darker inverse section.
+    // grey neutrals, brand-dark headings, brand-mid actions); dark = a midnight-blue (#191970) ground with
+    // brand-light (#81CCFB) ink — a deliberate fork deviation from the brand-darker (#1E2F3A) inverse. The
+    // dark surface layers keep the old ramp's contrast steps against the canvas at hue 240° and constant
+    // OKLCH chroma, so they read as one midnight family; pairings are pinned by KokkaContrastTests.
     // The dark half still matters: watchOS and macOS resolve it (`Palette.swift`, `Color(light:dark:)`).
-    public static let canvas = Color(light: "#FFFFFF", dark: "#1E2F3A")         // surface-page / surface-inverse
-    public static let surface = Color(light: "#FFFFFF", dark: "#27414F")        // surface-raised
-    public static let surfaceTop = Color(light: "#FFFFFF", dark: "#2C4757")
-    public static let surfaceBottom = Color(light: "#F9FAFB", dark: "#22353F")
-    public static let inset = Color(light: "#F9FAFB", dark: "#18262F")          // surface-sunken
+    public static let canvas = Color(light: "#FFFFFF", dark: "#191970")         // surface-page / midnight blue
+    public static let surface = Color(light: "#FFFFFF", dark: "#2D2D83")        // surface-raised (1.28:1 vs canvas)
+    public static let surfaceTop = Color(light: "#FFFFFF", dark: "#33338C")    // 1.41:1 vs canvas
+    public static let surfaceBottom = Color(light: "#F9FAFB", dark: "#1F1F79")
+    public static let inset = Color(light: "#F9FAFB", dark: "#0C0C66")          // surface-sunken
 
     public static let border = Color(light: "#E5E7EB", dark: "FFFFFF1A")        // line-subtle / line-on-dark
     public static let borderHighlight = Color(light: "#588DAD", dark: "#81CCFB") // line-interactive
     public static let divider = Color(light: "#E5E7EB", dark: "FFFFFF1A")
 
-    public static let primaryText = Color(light: "#365669", dark: "#FFFFFF")    // ink-heading / ink-on-dark
-    public static let secondaryText = Color(light: "#374151", dark: "FFFFFFB3") // ink-body / white @70%
-    public static let tertiaryText = Color(light: "#6B7280", dark: "FFFFFF99")  // ink-muted / white @60%
+    public static let primaryText = Color(light: "#365669", dark: "#81CCFB")    // ink-heading / brand-light (8.46 on canvas)
+    public static let secondaryText = Color(light: "#374151", dark: "#77BAED")  // ink-body / brand-light 90% toward canvas
+    public static let tertiaryText = Color(light: "#6B7280", dark: "#71B1E6")  // ink-muted / brand-light 85% toward canvas
 
     // Kept under the `mint*` names so no call site changes: these are now the Kokka action colours.
     // `mint` is a FILL behind white labels as often as it is a link colour, so dark keeps brand-mid

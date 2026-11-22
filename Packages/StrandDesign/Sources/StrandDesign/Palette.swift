@@ -97,7 +97,7 @@ public enum StrandPalette {
     // Light, so the hero fits in with the other cards. Its own text uses the regular text*/tint tokens
     // (which flip) — NOT onDark*, which stays fixed for the genuinely-always-dark SKY backdrop
     // (ScreenScaffold's over-sky title). 8-digit hex = RRGGBBAA (alpha last).
-    public static let heroFill   = Color(light: "FFFFFFD9", dark: "1E2F3ACC")
+    public static let heroFill   = Color(light: "FFFFFFD9", dark: "191970CC")
     public static let heroBorder = Color(light: "E5E7EBFF", dark: "FFFFFF1A")
 
     // MARK: Glow — ambient bloom behind heroes / charts (additive on dark; faint warm on light)
@@ -173,12 +173,12 @@ public enum StrandPalette {
     // MARK: Recovery / Charge gradient — Kokka single-hue brand ramp (BRAND.md §1 Charts: sequential is
     // one hue). Strain shares it; magnitude reads by position. Light runs light→dark (more = darker on
     // white), dark runs dark→light (more = brighter on brand-darker). Validated with the dataviz skill's
-    // ordinal checks: monotone L, ΔL ≥ 0.06 per step, light end ≥ 2:1 on the card (#FFFFFF / #27414F).
+    // ordinal checks: monotone L, ΔL ≥ 0.06 per step, light end ≥ 2:1 on the card (#FFFFFF / #2D2D83).
     public static let recovery000 = Color(light: "#6FB3DE", dark: "#4A7892")
     public static let recovery030 = Color(light: "#588DAD", dark: "#588DAD")
     public static let recovery055 = Color(light: "#47718A", dark: "#6AABD6")
     public static let recovery078 = Color(light: "#365669", dark: "#81CCFB")
-    public static let recovery100 = Color(light: "#1E2F3A", dark: "#B5E2FD")
+    public static let recovery100 = Color(light: "#191970", dark: "#B5E2FD")
 
     /// Ordered gradient stops for the recovery scale (Titanium gold ramp, or the Classic red→green).
     public static var recoveryStops: [Gradient.Stop] {
@@ -200,7 +200,7 @@ public enum StrandPalette {
     public static let strain000 = Color(light: "#6FB3DE", dark: "#4A7892")
     public static let strain033 = Color(light: "#588DAD", dark: "#588DAD")
     public static let strain066 = Color(light: "#365669", dark: "#81CCFB")
-    public static let strain100 = Color(light: "#1E2F3A", dark: "#B5E2FD")
+    public static let strain100 = Color(light: "#191970", dark: "#B5E2FD")
 
     public static var strainStops: [Gradient.Stop] {
         isClassic ? cStrainStops : [
@@ -215,7 +215,7 @@ public enum StrandPalette {
     public static var strainGradient: Gradient { Gradient(stops: strainStops) }
 
     // MARK: Sleep stages — Kokka's four categorical chart slots (BRAND.md §Charts: #2783B2 #AF3433
-    // #BE8700 #6C3C9A). Dark steps re-derived for the #27414F card and validated all-pairs (CVD ΔE ≥ 8);
+    // #BE8700 #6C3C9A). Dark steps re-derived for the old #27414F card (each clears the midnight #2D2D83 card by more) and validated all-pairs (CVD ΔE ≥ 8);
     // dark Light/REM sit at ~2.3:1, legal only because the hypnogram labels every stage row.
     // WHOOP sleep-stage palette (adopted from ryanAtriumAi #988): four distinct hues per stage —
     // Awake white-grey #CAC8CB, Light periwinkle #A7A4F4, SWS/Deep orchid-pink #FD96FD, REM purple
@@ -270,7 +270,7 @@ public enum StrandPalette {
 
     /// Effort (strain) — amber world / Classic blue.
     public static var effortColor: Color   { isClassic ? Color(light: "#3A74C4", dark: "#4A90E2") : Color(light: "#365669", dark: "#6AABD6") }
-    public static var effortDeep: Color    { isClassic ? Color(light: "#284F9C", dark: "#2F6FCB") : Color(light: "#1E2F3A", dark: "#4A7892") }
+    public static var effortDeep: Color    { isClassic ? Color(light: "#284F9C", dark: "#2F6FCB") : Color(light: "#191970", dark: "#4A7892") }
     public static var effortBright: Color  { isClassic ? Color(light: "#5E92D6", dark: "#7FB2E8") : Color(light: "#588DAD", dark: "#81CCFB") }
     public static var effortGlow: Color    { isClassic ? Color(light: "#3A74C4", dark: "#4A90E2") : Color(light: "#365669", dark: "#6AABD6") }
     public static var effortGradient: Gradient { Gradient(colors: [effortDeep, effortBright]) }
@@ -302,14 +302,14 @@ public enum StrandPalette {
 
     // MARK: Scenic background (NEW) — detail-screen hero gradient + starfield.
     /// Radial canvas: lit center → deep edge. Used by `ScenicHeroBackground` (warm-lit on light).
-    public static let scenicCenter     = Color(light: "#FFFFFF", dark: "#27414F")
-    public static let scenicEdge       = Color(light: "#F9FAFB", dark: "#1E2F3A")
+    public static let scenicCenter     = Color(light: "#FFFFFF", dark: "#2D2D83")
+    public static let scenicEdge       = Color(light: "#F9FAFB", dark: "#191970")
     /// Star tint for the scenic starfield (very faint on light; the hero suppresses stars there).
     public static let scenicStar       = Color(light: "#E5E7EB", dark: "#81CCFB")
 
     /// Frosted-card tint endpoints (white→warm on light; the accent wash sits over them).
-    public static let cardFillTop      = Color(light: "#FFFFFF", dark: "#27414F")
-    public static let cardFillBottom   = Color(light: "#F9FAFB", dark: "#22353F")
+    public static let cardFillTop      = Color(light: "#FFFFFF", dark: "#2D2D83")
+    public static let cardFillBottom   = Color(light: "#F9FAFB", dark: "#1F1F79")
 
     // MARK: - Titanium & Gold core tokens (NEW)
     //
@@ -325,11 +325,11 @@ public enum StrandPalette {
     /// Deep blue — accent low stop (was bronze).
     public static let goldDeep      = Color(light: "#365669", dark: "#588DAD") // Kokka brand-dark / brand-mid
     /// Near-black brown — text / icons placed ON gold surfaces (scheme-invariant; gold fills stay gold).
-    public static let goldDeepText  = Color(light: "#FFFFFF", dark: "#1E2F3A") // white on brand-mid (3.60, bold only); brand-darker on brand-light (7.86)
+    public static let goldDeepText  = Color(light: "#FFFFFF", dark: "#191970") // white on brand-mid (3.60, bold only); midnight on brand-light (8.46)
     /// The bright core dot at a gauge arc tip / sparkline head. White reads as a highlight on the dark
     /// canvas; on light it would vanish into the white card, so it flips to a deep ink that reads as a
     /// crisp centre on the (deepened) coloured tip bead.
-    public static let tipCore       = Color(light: "#1E2F3A", dark: "#FFFFFF")
+    public static let tipCore       = Color(light: "#191970", dark: "#FFFFFF")
     /// High-vis signal yellow — sparing emphasis (badges / alerts); deepened on light to stay visible.
     public static let signalYellow  = Color(light: "#E8A800", dark: "#FFD63D")
     /// 135–155° gold ramp for buttons, ring fills, FAB (light → gold → deep).
@@ -427,7 +427,7 @@ public enum StrandPalette {
         static let ouraAwake   = (light: "#AD9153", dark: "#EAE3D3")
         static let ouraREM     = (light: "#1A8AC2", dark: "#90D0F0")
         static let ouraLight   = (light: "#176B8E", dark: "#40B0E0")
-        static let ouraDeep    = (light: "#12374A", dark: "#2A7AA3") // Kokka: was #206080, 1.56:1 on the #27414F card
+        static let ouraDeep    = (light: "#12374A", dark: "#2A7AA3") // Kokka: was #206080, 1.56:1 on the old #27414F card
         static let garminAwake = (light: "#EF52E3", dark: "#F26FE8")
         static let garminREM   = (light: "#D91EC7", dark: "#E22DD0")
         static let garminLight = (light: "#3099F0", dark: "#4AA6F2")
