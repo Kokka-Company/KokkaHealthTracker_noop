@@ -1,0 +1,1501 @@
+[
+  {
+    "id": "back-squat",
+    "name": "Back squat",
+    "discipline": "gym",
+    "equipment": "Barbell, squat rack",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "lowerBack",
+      "abs"
+    ],
+    "tempo": 3.2,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -5,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "barbell",
+        "at": "upperBack"
+      }
+    ],
+    "cues": [
+      "Brace before you descend",
+      "Knees track over toes",
+      "Drive up through the whole foot"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"armNear":{"upper":-48,"lower":150,"end":150},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":44,"armNear":{"upper":-8,"lower":188,"end":188},"legNear":{"upper":86,"lower":-34,"end":90}}}
+    ]
+  },
+  {
+    "id": "goblet-squat",
+    "name": "Goblet squat",
+    "discipline": "gym",
+    "equipment": "Dumbbell or kettlebell",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "abs",
+      "hamstrings"
+    ],
+    "tempo": 3,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -5,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "dumbbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Hold the weight against your chest",
+      "Sit between your heels",
+      "Chest stays tall"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":3,"armNear":{"upper":18,"lower":168,"end":168},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":26,"armNear":{"upper":40,"lower":190,"end":190},"legNear":{"upper":94,"lower":-38,"end":90}}}
+    ]
+  },
+  {
+    "id": "romanian-deadlift",
+    "name": "Romanian deadlift",
+    "discipline": "gym",
+    "equipment": "Barbell",
+    "primary": [
+      "hamstrings",
+      "glutes"
+    ],
+    "secondary": [
+      "lowerBack",
+      "forearms"
+    ],
+    "tempo": 3.4,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -5,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "barbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Soft knees, hips push back",
+      "Bar slides down the thighs",
+      "Stop when the hamstrings are loaded"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":0,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":72,"armNear":{"upper":-2,"lower":-2,"end":-2},"legNear":{"upper":16,"lower":-6,"end":90}}}
+    ]
+  },
+  {
+    "id": "split-squat",
+    "name": "Split squat",
+    "discipline": "gym",
+    "equipment": "Dumbbells",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "calves"
+    ],
+    "tempo": 3,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 22,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "dumbbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Long stance, torso upright",
+      "Back knee drops straight down",
+      "Front heel stays planted"
+    ],
+    "ik": [
+      {
+        "limb": "legFar",
+        "target": {
+          "x": -36,
+          "y": 171
+        },
+        "bend": 1,
+        "end": 58
+      }
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":2,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":22,"lower":-6,"end":90},"legFar":{"upper":-30,"lower":-30,"end":60}}},
+        {"at":0.5,"pose":{"torso":2,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":80,"lower":-8,"end":90},"legFar":{"upper":-10,"lower":-80,"end":60}}}
+    ]
+  },
+  {
+    "id": "glute-bridge",
+    "name": "Glute bridge",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "lowerBack"
+    ],
+    "tempo": 2.8,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 38,
+      "y": 180
+    },
+    "viewBox": [
+      -100,
+      40,
+      200,
+      155
+    ],
+    "cues": [
+      "Feet flat, hip-width",
+      "Drive through the heels",
+      "Squeeze at the top, ribs down"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-88,"head":8,"armNear":{"upper":92,"lower":92,"end":92},"legNear":{"upper":132,"lower":-18,"end":90}}},
+        {"at":0.5,"pose":{"torso":-117,"head":30,"armNear":{"upper":76,"lower":92,"end":92},"legNear":{"upper":104,"lower":-26,"end":90}}}
+    ]
+  },
+  {
+    "id": "calf-raise",
+    "name": "Standing calf raise",
+    "discipline": "gym",
+    "equipment": "Bodyweight or dumbbells",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [],
+    "tempo": 2.2,
+    "anchor": "toeNear",
+    "anchorAt": {
+      "x": 10,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "dumbbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Rise as high as you can",
+      "Pause at the top",
+      "Lower slowly past level"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":0,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":0,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":0,"lower":0,"end":52}}}
+    ]
+  },
+  {
+    "id": "kettlebell-swing",
+    "name": "Kettlebell swing",
+    "discipline": "gym",
+    "equipment": "Kettlebell",
+    "primary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "secondary": [
+      "lowerBack",
+      "abs",
+      "frontDelts"
+    ],
+    "tempo": 1.7,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -5,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "kettlebell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Hinge, don't squat",
+      "Snap the hips forward",
+      "Arms are ropes — the hips do the work"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":68,"armNear":{"upper":-28,"lower":-28,"end":-28},"legNear":{"upper":30,"lower":-12,"end":90}}},
+        {"at":0.5,"pose":{"torso":-4,"armNear":{"upper":88,"lower":88,"end":88},"legNear":{"upper":0,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "bench-press",
+    "name": "Bench press",
+    "discipline": "gym",
+    "equipment": "Barbell, flat bench",
+    "primary": [
+      "chest",
+      "triceps"
+    ],
+    "secondary": [
+      "frontDelts"
+    ],
+    "tempo": 3,
+    "anchor": "pelvis",
+    "anchorAt": {
+      "x": 15,
+      "y": 124
+    },
+    "viewBox": [
+      -95,
+      20,
+      200,
+      175
+    ],
+    "props": [
+      {
+        "kind": "bench",
+        "x": -62,
+        "y": 136,
+        "w": 92,
+        "h": 8
+      },
+      {
+        "kind": "barbell",
+        "at": "wristNear"
+      }
+    ],
+    "cues": [
+      "Shoulder blades pinned back",
+      "Lower to the sternum",
+      "Press up and slightly back"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-90,"armNear":{"upper":178,"lower":180,"end":180},"legNear":{"upper":68,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":-90,"armNear":{"upper":72,"lower":166,"end":166},"legNear":{"upper":68,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "push-up",
+    "name": "Push-up",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "chest",
+      "triceps"
+    ],
+    "secondary": [
+      "frontDelts",
+      "abs"
+    ],
+    "tempo": 2.6,
+    "anchor": "toeNear",
+    "anchorAt": {
+      "x": -64,
+      "y": 180
+    },
+    "viewBox": [
+      -100,
+      30,
+      200,
+      160
+    ],
+    "cues": [
+      "Hands under shoulders",
+      "Body in one straight line",
+      "Chest to a fist's height off the floor"
+    ],
+    "ik": [
+      {
+        "limb": "armNear",
+        "target": {
+          "x": 58.7,
+          "y": 177
+        },
+        "bend": -1,
+        "end": 90
+      },
+      {
+        "limb": "armFar",
+        "target": {
+          "x": 55.7,
+          "y": 177
+        },
+        "bend": -1,
+        "end": 90
+      }
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":70.5,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":-70.5,"lower":-70.5,"end":19.5}}},
+        {"at":0.5,"pose":{"torso":81,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":-81,"lower":-81,"end":9}}}
+    ]
+  },
+  {
+    "id": "overhead-press",
+    "name": "Overhead press",
+    "discipline": "gym",
+    "equipment": "Barbell",
+    "primary": [
+      "frontDelts",
+      "triceps"
+    ],
+    "secondary": [
+      "traps",
+      "abs"
+    ],
+    "tempo": 3,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 0,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "barbell",
+        "at": "wristNear"
+      }
+    ],
+    "cues": [
+      "Squeeze glutes, brace",
+      "Move your head back, then through",
+      "Lock out over mid-foot"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-2,"armNear":{"upper":32,"lower":172,"end":172},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":-4,"armNear":{"upper":176,"lower":178,"end":178},"legNear":{"upper":0,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "triceps-pushdown",
+    "name": "Triceps pushdown",
+    "discipline": "gym",
+    "equipment": "Cable, rope or bar",
+    "primary": [
+      "triceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "tempo": 2.4,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -10,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "cable",
+        "from": {
+          "x": 32,
+          "y": -2
+        },
+        "to": "handNear"
+      }
+    ],
+    "cues": [
+      "Elbows locked at your sides",
+      "Push to full extension",
+      "Control the return"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":10,"armNear":{"upper":6,"lower":140,"end":140},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":10,"armNear":{"upper":6,"lower":8,"end":8},"legNear":{"upper":0,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "deadlift",
+    "name": "Deadlift",
+    "discipline": "gym",
+    "equipment": "Barbell",
+    "primary": [
+      "glutes",
+      "hamstrings",
+      "lowerBack"
+    ],
+    "secondary": [
+      "quads",
+      "traps",
+      "forearms",
+      "lats"
+    ],
+    "tempo": 3.6,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -5,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "barbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Bar over mid-foot",
+      "Flat back, chest up",
+      "Push the floor away, finish with the glutes"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":56,"armNear":{"upper":-3,"lower":-3,"end":-3},"legNear":{"upper":56,"lower":-22,"end":90}}},
+        {"at":0.5,"pose":{"torso":0,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":0,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "pull-up",
+    "name": "Pull-up",
+    "discipline": "gym",
+    "equipment": "Pull-up bar",
+    "primary": [
+      "lats",
+      "biceps"
+    ],
+    "secondary": [
+      "rearDelts",
+      "forearms",
+      "traps"
+    ],
+    "tempo": 3,
+    "anchor": "handNear",
+    "anchorAt": {
+      "x": 4,
+      "y": -14
+    },
+    "viewBox": [
+      -112,
+      -50,
+      224,
+      238
+    ],
+    "props": [
+      {
+        "kind": "bar",
+        "x": 4,
+        "y": -14
+      }
+    ],
+    "cues": [
+      "Start from a dead hang",
+      "Drive elbows down to your ribs",
+      "Chin clears the bar"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-4,"armNear":{"upper":178,"lower":178,"end":178},"legNear":{"upper":16,"lower":-58,"end":34}}},
+        {"at":0.5,"pose":{"torso":-12,"armNear":{"upper":18,"lower":172,"end":172},"legNear":{"upper":22,"lower":-52,"end":40}}}
+    ]
+  },
+  {
+    "id": "barbell-row",
+    "name": "Bent-over row",
+    "discipline": "gym",
+    "equipment": "Barbell",
+    "primary": [
+      "lats",
+      "rearDelts"
+    ],
+    "secondary": [
+      "biceps",
+      "traps",
+      "lowerBack"
+    ],
+    "tempo": 2.8,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -5,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "barbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Hinge to ~45°, back flat",
+      "Pull the bar to your lower ribs",
+      "Lower without losing position"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":62,"armNear":{"upper":-2,"lower":-2,"end":-2},"legNear":{"upper":26,"lower":-8,"end":90}}},
+        {"at":0.5,"pose":{"torso":60,"armNear":{"upper":-78,"lower":4,"end":4},"legNear":{"upper":26,"lower":-8,"end":90}}}
+    ]
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Lat pulldown",
+    "discipline": "gym",
+    "equipment": "Cable machine",
+    "primary": [
+      "lats"
+    ],
+    "secondary": [
+      "biceps",
+      "rearDelts"
+    ],
+    "tempo": 2.8,
+    "anchor": "pelvis",
+    "anchorAt": {
+      "x": -6,
+      "y": 128
+    },
+    "props": [
+      {
+        "kind": "box",
+        "x": -26,
+        "y": 134,
+        "w": 34,
+        "h": 46
+      },
+      {
+        "kind": "cable",
+        "from": {
+          "x": 6,
+          "y": -8
+        },
+        "to": "handNear"
+      }
+    ],
+    "cues": [
+      "Lean back slightly",
+      "Pull the bar to your upper chest",
+      "Let the lats stretch at the top"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-6,"armNear":{"upper":172,"lower":174,"end":174},"legNear":{"upper":90,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":-14,"armNear":{"upper":16,"lower":168,"end":168},"legNear":{"upper":90,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "dumbbell-curl",
+    "name": "Dumbbell curl",
+    "discipline": "gym",
+    "equipment": "Dumbbells",
+    "primary": [
+      "biceps"
+    ],
+    "secondary": [
+      "forearms"
+    ],
+    "tempo": 2.6,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 0,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "dumbbell",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Elbows pinned to your sides",
+      "Squeeze at the top",
+      "Lower under control"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":0,"armNear":{"upper":4,"lower":4,"end":4},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":0,"armNear":{"upper":8,"lower":150,"end":150},"legNear":{"upper":0,"lower":0,"end":90}}}
+    ]
+  },
+  {
+    "id": "plank",
+    "name": "Plank",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "glutes",
+      "lowerBack",
+      "frontDelts"
+    ],
+    "tempo": 4,
+    "anchor": "toeNear",
+    "anchorAt": {
+      "x": -70,
+      "y": 180
+    },
+    "viewBox": [
+      -100,
+      50,
+      200,
+      145
+    ],
+    "cues": [
+      "Elbows under shoulders",
+      "Squeeze glutes, tuck the ribs",
+      "Breathe — hold the line"
+    ],
+    "ik": [
+      {
+        "limb": "armNear",
+        "target": {
+          "x": 82.8,
+          "y": 177
+        },
+        "bend": 1,
+        "end": 90
+      },
+      {
+        "limb": "armFar",
+        "target": {
+          "x": 79.8,
+          "y": 177
+        },
+        "bend": 1,
+        "end": 90
+      }
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":77.5,"head":-6,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":-77.5,"lower":-77.5,"end":12.5}}},
+        {"at":0.5,"pose":{"torso":78.5,"head":-6,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":-78.5,"lower":-78.5,"end":11.5}}}
+    ]
+  },
+  {
+    "id": "crunch",
+    "name": "Crunch",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "abs"
+    ],
+    "secondary": [
+      "hipFlexors"
+    ],
+    "tempo": 2.4,
+    "anchor": "pelvis",
+    "anchorAt": {
+      "x": 12,
+      "y": 168
+    },
+    "viewBox": [
+      -100,
+      60,
+      200,
+      135
+    ],
+    "cues": [
+      "Lower back stays on the floor",
+      "Curl ribs toward hips",
+      "Exhale on the way up"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-90,"head":10,"armNear":{"upper":100,"lower":100,"end":100},"legNear":{"upper":135,"lower":-20,"end":90}}},
+        {"at":0.5,"pose":{"torso":-58,"head":22,"armNear":{"upper":112,"lower":112,"end":112},"legNear":{"upper":135,"lower":-20,"end":90}}}
+    ]
+  },
+  {
+    "id": "hanging-knee-raise",
+    "name": "Hanging knee raise",
+    "discipline": "gym",
+    "equipment": "Pull-up bar",
+    "primary": [
+      "abs",
+      "hipFlexors"
+    ],
+    "secondary": [
+      "forearms",
+      "lats"
+    ],
+    "tempo": 2.6,
+    "anchor": "handNear",
+    "anchorAt": {
+      "x": -4,
+      "y": -14
+    },
+    "viewBox": [
+      -105,
+      -28,
+      210,
+      216
+    ],
+    "props": [
+      {
+        "kind": "bar",
+        "x": -4,
+        "y": -14
+      }
+    ],
+    "cues": [
+      "No swinging",
+      "Knees to chest height",
+      "Curl the pelvis up at the top"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":0,"armNear":{"upper":180,"lower":180,"end":180},"legNear":{"upper":8,"lower":-26,"end":84}}},
+        {"at":0.5,"pose":{"torso":-8,"armNear":{"upper":180,"lower":180,"end":180},"legNear":{"upper":104,"lower":12,"end":80}}}
+    ]
+  },
+  {
+    "id": "bodyweight-squat",
+    "name": "Bodyweight squat",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "abs"
+    ],
+    "tempo": 2.8,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -8,
+      "y": 180
+    },
+    "cues": [
+      "Feet shoulder-width, toes slightly out",
+      "Reach the arms forward as you sit back",
+      "Thighs to parallel, then stand tall"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":2,"armNear":{"upper":8,"lower":8,"end":8},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":34,"armNear":{"upper":92,"lower":92,"end":92},"legNear":{"upper":94,"lower":-38,"end":90}}}
+    ]
+  },
+  {
+    "id": "forward-lunge",
+    "name": "Forward lunge",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "hamstrings",
+      "calves"
+    ],
+    "tempo": 3,
+    "anchor": "toeFar",
+    "anchorAt": {
+      "x": -34,
+      "y": 180
+    },
+    "cues": [
+      "Long step forward, torso tall",
+      "Both knees to about 90°",
+      "Push off the front heel to step back"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":0,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":0,"lower":0,"end":90},"legFar":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.5,"pose":{"torso":3,"armNear":{"upper":4,"lower":4,"end":4},"legNear":{"upper":84.6,"lower":-5.2,"end":90},"legFar":{"upper":-12.6,"lower":-102.8,"end":28}}}
+    ]
+  },
+  {
+    "id": "jump-squat",
+    "name": "Jump squat",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "quads",
+      "glutes",
+      "calves"
+    ],
+    "secondary": [
+      "hamstrings",
+      "abs"
+    ],
+    "tempo": 1.9,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": -8,
+      "y": 180
+    },
+    "viewBox": [
+      -110,
+      -42,
+      220,
+      230
+    ],
+    "cues": [
+      "Sit into a half squat",
+      "Swing the arms and explode up",
+      "Land soft, straight back into the next rep"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":32,"armNear":{"upper":-38,"lower":-38,"end":-38},"legNear":{"upper":88,"lower":-36,"end":90}}},
+        {"at":0.35,"pose":{"torso":2,"armNear":{"upper":142,"lower":148,"end":148},"legNear":{"upper":2,"lower":0,"end":42},"offset":{"x":0,"y":-30}}},
+        {"at":0.6,"pose":{"torso":12,"armNear":{"upper":60,"lower":60,"end":60},"legNear":{"upper":36,"lower":-14,"end":90}}}
+    ]
+  },
+  {
+    "id": "burpee",
+    "name": "Burpee",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "quads",
+      "chest"
+    ],
+    "secondary": [
+      "glutes",
+      "frontDelts",
+      "abs",
+      "calves"
+    ],
+    "tempo": 3.4,
+    "anchor": "toeNear",
+    "anchorAt": {
+      "x": 30,
+      "y": 180
+    },
+    "viewBox": [
+      -110,
+      -50,
+      230,
+      240
+    ],
+    "cues": [
+      "Squat and plant the hands",
+      "Jump the feet back to a plank",
+      "Jump the feet in, then up with arms overhead"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":0,"armNear":{"upper":0,"lower":0,"end":0},"legNear":{"upper":0,"lower":0,"end":90}}},
+        {"at":0.18,"pose":{"torso":74,"armNear":{"upper":18.1,"lower":-11.8,"end":90},"legNear":{"upper":80,"lower":-30,"end":90}}},
+        {"at":0.38,"pose":{"torso":71,"armNear":{"upper":-13.6,"lower":20.4,"end":90},"legNear":{"upper":-71,"lower":-71,"end":19},"offset":{"x":-110.4,"y":0}}},
+        {"at":0.56,"pose":{"torso":74,"armNear":{"upper":18.1,"lower":-11.8,"end":90},"legNear":{"upper":80,"lower":-30,"end":90}}},
+        {"at":0.76,"pose":{"torso":-2,"armNear":{"upper":168,"lower":172,"end":172},"legNear":{"upper":0,"lower":0,"end":40},"offset":{"x":0,"y":-20}}}
+    ]
+  },
+  {
+    "id": "mountain-climber",
+    "name": "Mountain climber",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "abs",
+      "hipFlexors"
+    ],
+    "secondary": [
+      "frontDelts",
+      "quads",
+      "obliques"
+    ],
+    "tempo": 1,
+    "anchor": "wristNear",
+    "anchorAt": {
+      "x": 44,
+      "y": 177
+    },
+    "viewBox": [
+      -100,
+      40,
+      200,
+      150
+    ],
+    "cues": [
+      "Hands under shoulders, hips level",
+      "Drive one knee toward the chest",
+      "Switch legs fast without bouncing the hips"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":72,"armNear":{"upper":0,"lower":0,"end":90},"legNear":{"upper":86.5,"lower":-58.8,"end":40},"legFar":{"upper":-62.5,"lower":-74.8,"end":20}}},
+        {"at":0.25,"pose":{"torso":72,"armNear":{"upper":0,"lower":0,"end":90},"legNear":{"upper":-14.8,"lower":-112.7,"end":30},"legFar":{"upper":11.4,"lower":-133,"end":50}}},
+        {"at":0.5,"pose":{"torso":72,"armNear":{"upper":0,"lower":0,"end":90},"legNear":{"upper":-62.5,"lower":-74.8,"end":20},"legFar":{"upper":86.5,"lower":-58.8,"end":40}}},
+        {"at":0.75,"pose":{"torso":72,"armNear":{"upper":0,"lower":0,"end":90},"legNear":{"upper":11.4,"lower":-133,"end":50},"legFar":{"upper":-14.8,"lower":-112.7,"end":30}}}
+    ]
+  },
+  {
+    "id": "high-knees",
+    "name": "High knees",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "hipFlexors",
+      "quads"
+    ],
+    "secondary": [
+      "calves",
+      "abs",
+      "glutes"
+    ],
+    "tempo": 1.1,
+    "anchor": "pelvis",
+    "anchorAt": {
+      "x": -6,
+      "y": 87.42739812099752
+    },
+    "cues": [
+      "Stay on the balls of the feet",
+      "Knees up to hip height",
+      "Pump the arms opposite to the legs"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":4,"armNear":{"upper":-36,"lower":40,"end":40},"armFar":{"upper":34,"lower":125,"end":125},"legNear":{"upper":88,"lower":4,"end":66},"legFar":{"upper":0,"lower":0,"end":62}}},
+        {"at":0.25,"pose":{"torso":2,"armNear":{"upper":0,"lower":80,"end":80},"armFar":{"upper":0,"lower":80,"end":80},"legNear":{"upper":0,"lower":0,"end":62},"legFar":{"upper":0,"lower":0,"end":62}}},
+        {"at":0.5,"pose":{"torso":4,"armNear":{"upper":34,"lower":125,"end":125},"armFar":{"upper":-36,"lower":40,"end":40},"legNear":{"upper":0,"lower":0,"end":62},"legFar":{"upper":88,"lower":4,"end":66}}},
+        {"at":0.75,"pose":{"torso":2,"armNear":{"upper":0,"lower":80,"end":80},"armFar":{"upper":0,"lower":80,"end":80},"legNear":{"upper":0,"lower":0,"end":62},"legFar":{"upper":0,"lower":0,"end":62}}}
+    ]
+  },
+  {
+    "id": "bird-dog",
+    "name": "Bird dog",
+    "discipline": "bodyweight",
+    "equipment": "Bodyweight",
+    "primary": [
+      "glutes",
+      "lowerBack"
+    ],
+    "secondary": [
+      "abs",
+      "frontDelts",
+      "hamstrings"
+    ],
+    "tempo": 4,
+    "anchor": "pelvis",
+    "anchorAt": {
+      "x": -12,
+      "y": 131
+    },
+    "viewBox": [
+      -118,
+      40,
+      236,
+      150
+    ],
+    "cues": [
+      "Wrists under shoulders, knees under hips",
+      "Reach the opposite arm and leg long",
+      "Keep the hips square — no rotation"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":76.5,"head":-10,"armNear":{"upper":-0.3,"lower":0.4,"end":90},"legNear":{"upper":0,"lower":-90,"end":-90}}},
+        {"at":0.25,"pose":{"torso":76.5,"head":-10,"armNear":{"upper":94,"lower":94,"end":94},"legNear":{"upper":0,"lower":-90,"end":-90},"armFar":{"upper":-0.3,"lower":0.4,"end":90},"legFar":{"upper":-94,"lower":-94,"end":-100}}},
+        {"at":0.5,"pose":{"torso":76.5,"head":-10,"armNear":{"upper":-0.3,"lower":0.4,"end":90},"legNear":{"upper":0,"lower":-90,"end":-90}}},
+        {"at":0.75,"pose":{"torso":76.5,"head":-10,"armNear":{"upper":-0.3,"lower":0.4,"end":90},"legNear":{"upper":-94,"lower":-94,"end":-100},"armFar":{"upper":94,"lower":94,"end":94},"legFar":{"upper":0,"lower":-90,"end":-90}}}
+    ]
+  },
+  {
+    "id": "boxing-stance",
+    "name": "Boxing stance bounce",
+    "discipline": "boxing",
+    "equipment": "Gloves (optional)",
+    "primary": [
+      "calves"
+    ],
+    "secondary": [
+      "quads",
+      "frontDelts"
+    ],
+    "tempo": 0.8,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "glove",
+        "at": "handFar"
+      },
+      {
+        "kind": "glove",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Lead foot forward, rear heel light",
+      "Hands up at the cheekbones, elbows in",
+      "Small, springy bounces on the balls of the feet"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.5,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":22,"lower":-5.4,"end":70},"legFar":{"upper":-2.1,"lower":-35.6,"end":60},"offset":{"x":0,"y":-6}}}
+    ]
+  },
+  {
+    "id": "jab",
+    "name": "Jab",
+    "discipline": "boxing",
+    "equipment": "Gloves (optional)",
+    "primary": [
+      "frontDelts",
+      "triceps"
+    ],
+    "secondary": [
+      "obliques",
+      "chest",
+      "calves"
+    ],
+    "tempo": 1.4,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "glove",
+        "at": "handFar"
+      },
+      {
+        "kind": "glove",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Snap the lead hand straight out from the chin",
+      "Turn the fist over as the arm locks",
+      "Bring it straight back to the guard"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.25,"pose":{"torso":13,"head":12,"armNear":{"upper":74.6,"lower":117.4,"end":92},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.55,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}}
+    ]
+  },
+  {
+    "id": "cross",
+    "name": "Cross",
+    "discipline": "boxing",
+    "equipment": "Gloves (optional)",
+    "primary": [
+      "obliques",
+      "frontDelts",
+      "triceps"
+    ],
+    "secondary": [
+      "chest",
+      "calves",
+      "glutes"
+    ],
+    "tempo": 1.6,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "glove",
+        "at": "handFar"
+      },
+      {
+        "kind": "glove",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Pivot the rear foot and turn the hip through",
+      "Rear hand travels straight from the chin",
+      "Lead hand stays home on the guard"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.28,"pose":{"torso":20,"head":10,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":72.5,"lower":110.3,"end":92},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":5.9,"lower":-46.6,"end":48}}},
+        {"at":0.6,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}}
+    ]
+  },
+  {
+    "id": "uppercut",
+    "name": "Uppercut",
+    "discipline": "boxing",
+    "equipment": "Gloves (optional)",
+    "primary": [
+      "frontDelts",
+      "quads"
+    ],
+    "secondary": [
+      "biceps",
+      "glutes",
+      "obliques"
+    ],
+    "tempo": 1.8,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "glove",
+        "at": "handFar"
+      },
+      {
+        "kind": "glove",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Dip the knees and drop the lead shoulder",
+      "Drive up from the legs, fist rising palm-up",
+      "Elbow stays bent — don't loop it"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.25,"pose":{"torso":18,"head":10,"armNear":{"upper":-19.3,"lower":95.1,"end":140},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":40.3,"lower":-20.1,"end":90},"legFar":{"upper":9.4,"lower":-52.2,"end":74}}},
+        {"at":0.48,"pose":{"torso":0,"head":4,"armNear":{"upper":70,"lower":193.8,"end":174},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":3,"lower":-42.3,"end":60}}},
+        {"at":0.75,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}}
+    ]
+  },
+  {
+    "id": "bob-and-weave",
+    "name": "Bob and weave",
+    "discipline": "boxing",
+    "equipment": "Gloves (optional)",
+    "primary": [
+      "quads",
+      "glutes"
+    ],
+    "secondary": [
+      "obliques",
+      "abs",
+      "hamstrings"
+    ],
+    "tempo": 1.8,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "glove",
+        "at": "handFar"
+      },
+      {
+        "kind": "glove",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Bend at the knees, not the waist",
+      "Roll the head under in a U",
+      "Eyes on the opponent, hands up throughout"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.4,"pose":{"torso":26,"head":14,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":60.4,"lower":-35.3,"end":90},"legFar":{"upper":19.4,"lower":-75.3,"end":74}}}
+    ]
+  },
+  {
+    "id": "jab-cross",
+    "name": "Jab–cross combo",
+    "discipline": "boxing",
+    "equipment": "Gloves (optional)",
+    "primary": [
+      "frontDelts",
+      "triceps",
+      "obliques"
+    ],
+    "secondary": [
+      "chest",
+      "calves",
+      "glutes"
+    ],
+    "tempo": 2,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "glove",
+        "at": "handFar"
+      },
+      {
+        "kind": "glove",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Jab, and as it comes back throw the cross",
+      "Exhale sharply on each punch",
+      "Back to a tight guard after the pair"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.16,"pose":{"torso":13,"head":12,"armNear":{"upper":74.6,"lower":117.4,"end":92},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.34,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}},
+        {"at":0.52,"pose":{"torso":20,"head":10,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":72.5,"lower":110.3,"end":92},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":5.9,"lower":-46.6,"end":48}}},
+        {"at":0.72,"pose":{"torso":8,"head":8,"armNear":{"upper":48.2,"lower":180.8,"end":150},"armFar":{"upper":58.9,"lower":199.5,"end":160},"legNear":{"upper":24,"lower":-5.4,"end":90},"legFar":{"upper":-2.1,"lower":-35.6,"end":74}}}
+    ]
+  },
+  {
+    "id": "split-step",
+    "name": "Ready position split step",
+    "discipline": "tennis",
+    "equipment": "Racket",
+    "primary": [
+      "calves",
+      "quads"
+    ],
+    "secondary": [
+      "glutes",
+      "hamstrings"
+    ],
+    "tempo": 1.4,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 4,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "racket",
+        "at": "handNear"
+      }
+    ],
+    "cues": [
+      "Athletic stance, racket up in front",
+      "Small hop as the opponent strikes",
+      "Land wide on the balls of the feet, ready to push"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":20,"head":-6,"armNear":{"upper":24,"lower":78,"end":150},"armFar":{"upper":30,"lower":84,"end":84},"legNear":{"upper":31.4,"lower":-23.8,"end":90},"legFar":{"upper":20.6,"lower":-34,"end":90}}},
+        {"at":0.35,"pose":{"torso":12,"head":-4,"armNear":{"upper":24,"lower":78,"end":150},"armFar":{"upper":30,"lower":84,"end":84},"legNear":{"upper":4,"lower":-2,"end":50},"legFar":{"upper":-6,"lower":-4,"end":50},"offset":{"x":0,"y":-10}}},
+        {"at":0.6,"pose":{"torso":24,"head":-8,"armNear":{"upper":24,"lower":78,"end":150},"armFar":{"upper":30,"lower":84,"end":84},"legNear":{"upper":54.5,"lower":-28.1,"end":76},"legFar":{"upper":23.6,"lower":-58,"end":76}}}
+    ]
+  },
+  {
+    "id": "forehand",
+    "name": "Forehand",
+    "discipline": "tennis",
+    "equipment": "Racket",
+    "primary": [
+      "obliques",
+      "frontDelts"
+    ],
+    "secondary": [
+      "chest",
+      "forearms",
+      "quads"
+    ],
+    "tempo": 2.2,
+    "anchor": "ankleFar",
+    "anchorAt": {
+      "x": 22,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "racket",
+        "at": "handNear"
+      }
+    ],
+    "viewBox": [
+      -110,
+      -30,
+      220,
+      220
+    ],
+    "cues": [
+      "Turn the shoulders and take the racket back early",
+      "Swing low to high, contact in front of the front hip",
+      "Finish over the opposite shoulder"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":6,"armNear":{"upper":-40,"lower":-95,"end":210},"armFar":{"upper":72,"lower":96,"end":96},"legNear":{"upper":3.3,"lower":-35.8,"end":90},"legFar":{"upper":34.4,"lower":-6.7,"end":90}}},
+        {"at":0.32,"pose":{"torso":12,"armNear":{"upper":36,"lower":82,"end":96},"armFar":{"upper":40,"lower":110,"end":110},"legNear":{"upper":3.3,"lower":-35.8,"end":90},"legFar":{"upper":34.4,"lower":-6.7,"end":90}}},
+        {"at":0.52,"pose":{"torso":4,"armNear":{"upper":150,"lower":215,"end":262},"armFar":{"upper":20,"lower":140,"end":140},"legNear":{"upper":12.2,"lower":-48.2,"end":50},"legFar":{"upper":30.1,"lower":-2.9,"end":90}}},
+        {"at":0.8,"pose":{"torso":14,"armNear":{"upper":24,"lower":78,"end":150},"armFar":{"upper":30,"lower":84,"end":84},"legNear":{"upper":3.3,"lower":-35.8,"end":90},"legFar":{"upper":34.4,"lower":-6.7,"end":90}}}
+    ]
+  },
+  {
+    "id": "backhand",
+    "name": "Two-handed backhand",
+    "discipline": "tennis",
+    "equipment": "Racket",
+    "primary": [
+      "obliques",
+      "rearDelts"
+    ],
+    "secondary": [
+      "triceps",
+      "forearms",
+      "glutes"
+    ],
+    "tempo": 2.2,
+    "anchor": "ankleNear",
+    "anchorAt": {
+      "x": 20,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "racket",
+        "at": "handNear"
+      }
+    ],
+    "viewBox": [
+      -110,
+      -30,
+      220,
+      220
+    ],
+    "cues": [
+      "Both hands on the grip, turn the shoulders fully",
+      "Step across and swing through the ball together",
+      "Finish high with both hands over the shoulder"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":10,"armNear":{"upper":-26,"lower":-60,"end":250},"armFar":{"upper":-20,"lower":-56,"end":250},"legNear":{"upper":34.4,"lower":-6.7,"end":90},"legFar":{"upper":3.3,"lower":-35.8,"end":90}}},
+        {"at":0.32,"pose":{"torso":14,"armNear":{"upper":40,"lower":84,"end":94},"armFar":{"upper":46,"lower":88,"end":94},"legNear":{"upper":34.4,"lower":-6.7,"end":90},"legFar":{"upper":3.3,"lower":-35.8,"end":90}}},
+        {"at":0.52,"pose":{"torso":0,"armNear":{"upper":160,"lower":228,"end":320},"armFar":{"upper":166,"lower":232,"end":320},"legNear":{"upper":30.1,"lower":-2.9,"end":90},"legFar":{"upper":12.2,"lower":-48.2,"end":50}}},
+        {"at":0.8,"pose":{"torso":14,"armNear":{"upper":24,"lower":78,"end":150},"armFar":{"upper":30,"lower":84,"end":84},"legNear":{"upper":34.4,"lower":-6.7,"end":90},"legFar":{"upper":3.3,"lower":-35.8,"end":90}}}
+    ]
+  },
+  {
+    "id": "serve",
+    "name": "Serve",
+    "discipline": "tennis",
+    "equipment": "Racket, ball",
+    "primary": [
+      "frontDelts",
+      "obliques"
+    ],
+    "secondary": [
+      "lats",
+      "triceps",
+      "calves",
+      "abs"
+    ],
+    "tempo": 3,
+    "anchor": "ankleFar",
+    "anchorAt": {
+      "x": -14,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "racket",
+        "at": "handNear"
+      }
+    ],
+    "viewBox": [
+      -140,
+      -76,
+      268,
+      266
+    ],
+    "cues": [
+      "Toss arm lifts straight up, racket into the trophy position",
+      "Bend the knees, then drive up to the ball",
+      "Reach high, snap through and finish across the body"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":4,"armNear":{"upper":22,"lower":60,"end":100},"armFar":{"upper":26,"lower":66,"end":66},"legNear":{"upper":-4.8,"lower":-17,"end":90},"legFar":{"upper":17.3,"lower":1.3,"end":90}}},
+        {"at":0.3,"pose":{"torso":-16,"head":-14,"armNear":{"upper":248,"lower":168,"end":190},"armFar":{"upper":172,"lower":174,"end":174},"legNear":{"upper":25,"lower":-51,"end":66},"legFar":{"upper":42.7,"lower":-19.2,"end":90}}},
+        {"at":0.42,"pose":{"torso":-12,"head":-14,"armNear":{"upper":210,"lower":350,"end":360},"armFar":{"upper":150,"lower":160,"end":160},"legNear":{"upper":26.7,"lower":-53.5,"end":66},"legFar":{"upper":45.4,"lower":-21.4,"end":90}}},
+        {"at":0.55,"pose":{"torso":8,"head":-12,"armNear":{"upper":172,"lower":174,"end":176},"armFar":{"upper":40,"lower":80,"end":80},"legNear":{"upper":-10,"lower":-16,"end":40},"legFar":{"upper":4,"lower":0,"end":40},"offset":{"x":6,"y":-12}}},
+        {"at":0.75,"pose":{"torso":36,"head":4,"armNear":{"upper":8,"lower":10,"end":-20},"armFar":{"upper":30,"lower":90,"end":90},"legNear":{"upper":-20.5,"lower":-75.1,"end":30},"legFar":{"upper":21.8,"lower":-11.5,"end":90},"offset":{"x":14,"y":0}}}
+    ]
+  },
+  {
+    "id": "overhead-smash",
+    "name": "Overhead smash",
+    "discipline": "tennis",
+    "equipment": "Racket",
+    "primary": [
+      "frontDelts",
+      "lats"
+    ],
+    "secondary": [
+      "obliques",
+      "triceps",
+      "calves"
+    ],
+    "tempo": 2.4,
+    "anchor": "ankleFar",
+    "anchorAt": {
+      "x": -12,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "racket",
+        "at": "handNear"
+      }
+    ],
+    "viewBox": [
+      -140,
+      -76,
+      268,
+      266
+    ],
+    "cues": [
+      "Turn sideways and point the free hand at the ball",
+      "Racket cocked behind the head, elbow high",
+      "Scissor-kick up and hit down through the ball"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":-8,"head":-18,"armNear":{"upper":-120,"lower":160,"end":190},"armFar":{"upper":150,"lower":156,"end":156},"legNear":{"upper":4.4,"lower":-30.7,"end":90},"legFar":{"upper":29.3,"lower":-7.6,"end":90}}},
+        {"at":0.3,"pose":{"torso":-12,"head":-18,"armNear":{"upper":-150,"lower":348,"end":360},"armFar":{"upper":152,"lower":158,"end":158},"legNear":{"upper":20,"lower":-52,"end":70},"legFar":{"upper":42.7,"lower":-19.2,"end":90}}},
+        {"at":0.48,"pose":{"torso":10,"head":-10,"armNear":{"upper":-200,"lower":164,"end":168},"armFar":{"upper":30,"lower":80,"end":80},"legNear":{"upper":20,"lower":-40,"end":50},"legFar":{"upper":-24,"lower":-30,"end":40},"offset":{"x":4,"y":-16}}},
+        {"at":0.7,"pose":{"torso":34,"head":4,"armNear":{"upper":-345,"lower":20,"end":30},"armFar":{"upper":20,"lower":80,"end":80},"legNear":{"upper":-9.9,"lower":-50.6,"end":60},"legFar":{"upper":27,"lower":-13.7,"end":90}}}
+    ]
+  },
+  {
+    "id": "lunge-volley",
+    "name": "Lunge volley",
+    "discipline": "tennis",
+    "equipment": "Racket",
+    "primary": [
+      "quads",
+      "frontDelts"
+    ],
+    "secondary": [
+      "glutes",
+      "forearms",
+      "obliques"
+    ],
+    "tempo": 2.2,
+    "anchor": "toeFar",
+    "anchorAt": {
+      "x": -40,
+      "y": 180
+    },
+    "props": [
+      {
+        "kind": "racket",
+        "at": "handNear"
+      }
+    ],
+    "viewBox": [
+      -110,
+      -30,
+      220,
+      220
+    ],
+    "cues": [
+      "Racket head up, out in front",
+      "Step in and block — no backswing",
+      "Bend the front knee to get low to the ball"
+    ],
+    "frames": [
+        {"at":0,"pose":{"torso":16,"head":-6,"armNear":{"upper":24,"lower":78,"end":150},"armFar":{"upper":30,"lower":84,"end":84},"legNear":{"upper":16,"lower":-10,"end":90},"legFar":{"upper":16,"lower":-10,"end":90}}},
+        {"at":0.4,"pose":{"torso":14,"head":-8,"armNear":{"upper":58,"lower":104,"end":152},"armFar":{"upper":-30,"lower":20,"end":20},"legNear":{"upper":82.1,"lower":-2.2,"end":90},"legFar":{"upper":-12.6,"lower":-99.7,"end":30}}},
+        {"at":0.62,"pose":{"torso":14,"head":-8,"armNear":{"upper":58,"lower":104,"end":152},"armFar":{"upper":-30,"lower":20,"end":20},"legNear":{"upper":82.1,"lower":-2.2,"end":90},"legFar":{"upper":-12.6,"lower":-99.7,"end":30}}}
+    ]
+  }
+]

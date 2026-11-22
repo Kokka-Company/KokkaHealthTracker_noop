@@ -66,6 +66,10 @@ packages:
   # record. The live PMD data path is not wired yet — this is identification/diagnostics only.
   PolarProtocol:
     path: Packages/PolarProtocol
+  # Kokka fork: the exercise-figure engine (pure Foundation port of lib/fitness/figure.ts) behind the
+  # iPhone Fitness tab. See fitness/README.md for the engine contract shared with the web dashboard.
+  KokkaFitness:
+    path: Packages/KokkaFitness
   # Compresses the full-database `.noopbak` backup (single-entry deflate ZIP) in DataBackup.swift.
   # Already resolved transitively via StrandImport; linked directly so the app target can
   # `import ZIPFoundation`. Same exact version as StrandImport's, so SPM resolves one copy.
@@ -232,6 +236,10 @@ targets:
           - "Resources/Info.plist"
           - "Resources/NOOP.entitlements"
       - path: StrandiOSShared
+      # Kokka fork: the exercise library shared with the web dashboard, referenced in place (generated
+      # by `npm run fitness:build`; never copied or hand-edited here).
+      - path: fitness/exercises.json
+        buildPhase: resources
     # Same tracked wrapper as the macOS target (Strand/Oura/ is shared, not per-platform).
     configFiles:
       Debug: Strand/Oura/OuraConfig.xcconfig
@@ -294,6 +302,8 @@ targets:
           # #1538: finishes a re-score that a backgrounded offload started and could not complete. The
           # only BGProcessingTask of the three; the other two are refresh tasks.
           - $(PRODUCT_BUNDLE_IDENTIFIER).rescore
+          # Kokka Dashboard export: retries a push that iOS interrupted or that failed transiently.
+          - $(PRODUCT_BUNDLE_IDENTIFIER).kokkapush
         NSBluetoothAlwaysUsageDescription: "NOOP connects directly to your WHOOP strap over Bluetooth to read heart rate, R-R intervals, battery, and sensor data locally on your iPhone. Nothing leaves your device."
         NSLocationWhenInUseUsageDescription: "NOOP records your route during an outdoor workout to show distance, pace, and a map, and keeps recording while the screen is off. The route stays on your device. Nothing leaves it."
         NSHealthShareUsageDescription: "NOOP reads your own Apple Health data on-device to compute recovery, strain, and sleep. Nothing leaves your device."
@@ -354,6 +364,7 @@ targets:
       - package: MarkdownUI
       - package: ZIPFoundation
       - package: PolarProtocol
+      - package: KokkaFitness
       - target: NOOPiOSWidgets
       # Embed the watchOS app so the iPhone app carries it (NOOP.app/Watch/NOOPWatch.app). A watch app
       # installs by riding inside its iOS companion; without this it would never reach a paired watch.
